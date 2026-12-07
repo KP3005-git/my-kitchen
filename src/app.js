@@ -1,4 +1,6 @@
-import { courses, filterRecipes, statuses } from './library.js';
+import { deleteLocalRecipe, exportLocalRecipe, loadLocalRecipes, localKey, saveLocalRecipe } from './local-recipes.js';
+import { setupInstallHint, setupWorkerUpdates } from './pwa.js';
+import { courses, filterRecipes, mergeRecipes, matchingRecipe, statuses } from './library.js';
 import { dislikeFlags } from './flags.js';
 import { listed } from './recipe.js';
 import { baseServings, scaleIngredient } from './scale.js';
@@ -15,6 +17,22 @@ const deviceStore = {
 const groceryState = loadGrocery(deviceStore);
 let storageMessage = '';
 let catalog;
+let catalogRecipes;
+let localRecipes = [];
+let localIds = new Set();
+let localReadError = false;
+let lastSavedId;
+
+function refreshRecipes() {
+  try {
+    localRecipes = loadLocalRecipes(deviceStore);
+    localReadError = false;
+  } catch {
+    localReadError = true;
+  }
+  catalog.recipes = mergeRecipes(catalogRecipes, localRecipes);
+  localIds = new Set(catalog.recipes.slice(catalogRecipes.length).map(({ id }) => id));
+}
 let cookId;
 let stepIndex = 0;
 let wakeLock;
@@ -189,6 +207,7 @@ function detail(recipe) {
   return [
     element('a', { href: '#/', class: 'back' }, '← Library'),
     heading,
+    ...(localIds.has(recipe.id) ? [recipeExport(recipe)] : []),
     ingredientsSection,
     section('Method', Array.isArray(method) ?
       element('ol', { class: 'method-list' }, method.map(({ title, detail }) =>
@@ -199,7 +218,160 @@ function detail(recipe) {
     section('Why', element('p', {}, listed(recipe.why, 'Why'))),
     section('Source', element('p', {}, listed(recipe.source, 'Source')),
       ...(recipe.href ? [element('a', { href: recipe.href }, recipe.hrefLabel || 'Open source')] : [])),
+    ...(localIds.has(recipe.id) ? [section('Manage device recipe', localRecipeActions(recipe))] : []),
   ];
+}
+
+function recipeExport(recipe) {
+  const status = element('p', { role: 'status', class: 'copy-status' });
+  const fallback = element('textarea', { readonly: '', hidden: '', rows: '6' });
+  const actions = element('div', { class: 'grocery-actions' });
+  for (const [format, label, mime, extension] of [
+    ['text', 'text', 'text/plain', 'txt'],
+    ['json', 'JSON', 'application/json', 'json'],
+  ]) {
+    actions.append(button('Copy ' + label, async () => {
+      const content = exportLocalRecipe(recipe, format);
+      try {
+        await navigator.clipboard.writeText(content);
+        fallback.hidden = true;
+        status.textContent = label === 'JSON' ? 'JSON copied.' : 'Recipe text copied.';
+      } catch {
+        status.textContent = 'Copy unavailable. Select and copy the recipe below.';
+        fallback.setAttribute('aria-label', 'Recipe ' + label);
+        fallback.value = content;
+        fallback.hidden = false;
+        fallback.focus();
+        fallback.select();
+      }
+    }), button('Download ' + label, () => {
+      const blob = new Blob([exportLocalRecipe(recipe, format)], { type: mime });
+      const url = URL.createObjectURL(blob);
+      element('a', { href: url, download: recipe.id + '.' + extension }).click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }));
+  }
+  return section('Export for Maria', actions, status, fallback);
+}
+
+function localRecipeActions(recipe) {
+  return element('div', { class: 'grocery-actions' },
+    element('a', { href: '#/add/' + encodeURIComponent(recipe.id), class: 'form-link' }, 'Edit recipe'),
+    button('Delete recipe', () => {
+      if (!window.confirm('Delete ' + recipe.name + ' from this device?')) return;
+      try {
+        deleteLocalRecipe(deviceStore, recipe.id);
+        refreshRecipes();
+      } catch {
+        screen.querySelector('.storage-message').textContent = 'The recipe could not be deleted from this device.';
+        return;
+      }
+      if (groceryState.selections.delete(recipe.id)) persistGrocery();
+      servingCounts.delete(recipe.id);
+      if (lastSavedId === recipe.id) lastSavedId = undefined;
+      if (location.hash === '#/add') render({ focus: true });
+      else location.hash = '#/add';
+    }),
+  );
+}
+
+function addRecipe(editing) {
+  const isEdit = Boolean(editing);
+  const form = element('form', { class: 'panel add-form', novalidate: '' });
+  const fields = new Map();
+  function field(key, label, { type = 'text', hint, rows, required = false } = {}) {
+    const id = 'add-' + key;
+    const control = key === 'course'
+      ? element('select', { id, name: key }, ['', ...courses.slice(1)].map((course) =>
+        element('option', { value: course }, course || 'Choose a course')))
+      : rows ? element('textarea', { id, name: key, rows })
+        : element('input', { id, name: key, type });
+    if (required) control.required = true;
+    const error = element('p', { id: id + '-error', class: 'field-error', hidden: '' });
+    const description = hint ? element('p', { id: id + '-hint', class: 'field-hint' }, hint) : null;
+    if (description) control.setAttribute('aria-describedby', description.id);
+    let value = editing?.[key];
+    if (key === 'ingredients') value = value?.join('\n');
+    if (key === 'steps') value = value?.map(({ title }) => title).join('\n');
+    control.value = value ?? '';
+    fields.set(key, { control, error, description });
+    return element('div', { class: 'add-field' },
+      element('label', { for: id }, label), ...(description ? [description] : []), control, error);
+  }
+
+  const status = element('p', { role: 'status', class: 'field-error' });
+  const submit = element('button', { type: 'submit', class: 'primary' }, isEdit ? 'Save changes' : 'Save recipe');
+  form.append(
+    element('p', {}, 'Enter a name, choose a course, and add at least one ingredient or step.'),
+    field('name', 'Recipe name', { required: true }),
+    field('course', 'Course', { required: true }),
+    field('ingredients', 'Ingredients', { rows: 3, hint: 'One ingredient per line.' }),
+    field('steps', 'Steps', { rows: 3, hint: 'One complete step per line.' }),
+    element('div', { class: 'add-facts' }, field('time', 'Time'), field('servings', 'Servings')),
+    field('substitutions', 'Substitutions', { rows: 2 }),
+    field('storage', 'Storage', { rows: 2 }),
+    field('why', 'Why', { rows: 2 }),
+    field('href', 'Source link', { type: 'url' }),
+    element('div', {}, status,
+      element('div', { class: 'grocery-actions' }, submit,
+        isEdit ? element('a', { href: recipePathForLocal(editing), class: 'form-link' }, 'Cancel') : '')),
+  );
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    status.textContent = '';
+    try {
+      const { recipe, errors = {} } = saveLocalRecipe(deviceStore, {
+        ...editing, ...Object.fromEntries(new FormData(form)),
+      }, editing?.id);
+      let firstInvalid;
+      for (const [key, { control, error, description }] of fields) {
+        const message = errors[key];
+        error.textContent = message ?? '';
+        error.hidden = !message;
+        control.setAttribute('aria-invalid', String(Boolean(message)));
+        const ids = [description?.id, message && error.id].filter(Boolean);
+        if (ids.length) control.setAttribute('aria-describedby', ids.join(' '));
+        else control.removeAttribute('aria-describedby');
+        if (message) firstInvalid ??= control;
+      }
+      if (firstInvalid) {
+        status.textContent = 'Check the highlighted fields before saving.';
+        firstInvalid.focus();
+        return;
+      }
+      refreshRecipes();
+      lastSavedId = recipe.id;
+      if (isEdit) history.replaceState(null, '', '#/add');
+      render({ focus: true, saved: true });
+    } catch {
+      status.textContent = 'The recipe could not be saved on this device. Your entries are still here.';
+    }
+  });
+
+  const saved = localRecipes.find(({ id }) => id === lastSavedId);
+  const savedList = localRecipes.filter(({ id }) => id !== lastSavedId);
+  return [
+    element('h1', {}, isEdit ? 'Edit recipe' : 'Add recipe'),
+    ...(isEdit ? [] : [
+      ...(localReadError ? [element('p', { role: 'alert' }, 'Saved recipes could not be read from this device.')] : []),
+      ...(saved ? [
+        element('section', { class: 'panel recipe-section' },
+          element('h2', { id: 'device-recipe-saved' }, 'Saved on this device'),
+          element('a', { href: recipePathForLocal(saved) }, saved.name), localRecipeActions(saved)),
+        recipeExport(saved),
+      ] : []),
+      ...(!localReadError && !localRecipes.length ?
+        [element('p', { class: 'add-intro' }, 'No recipes added yet. Recipes you add here are saved on this device.')] : []),
+      ...(savedList.length ? [section('Your device recipes', element('ul', { class: 'grocery-rows' },
+        savedList.map((recipe) => element('li', {}, element('a', { href: recipePathForLocal(recipe) }, recipe.name),
+          localRecipeActions(recipe)))))] : []),
+    ]),
+    form,
+  ];
+}
+
+function recipePathForLocal(recipe) {
+  return recipePath(matchingRecipe(catalogRecipes, recipe) ?? recipe);
 }
 
 function grocery() {
@@ -332,7 +504,7 @@ function cook(recipe) {
   ];
 }
 
-function render({ focus = false } = {}) {
+function render({ focus = false, saved = false } = {}) {
   const route = location.hash || '#/';
   const path = route.match(/^#\/recipe\/([^/]+)(\/cook)?$/);
   const recipe = path && catalog.recipes.find(({ id }) => encodeURIComponent(id) === path[1]);
@@ -343,7 +515,9 @@ function render({ focus = false } = {}) {
     stepIndex = 0;
     void acquireWakeLock();
   }
-  const currentTab = ['#/grocery', '#/add'].includes(route) ? route : '#/';
+  const editPath = route.match(/^#\/add\/([^/]+)$/);
+  const editing = editPath && localRecipes.find(({ id }) => encodeURIComponent(id) === editPath[1]);
+  const currentTab = editPath ? '#/add' : ['#/grocery', '#/add'].includes(route) ? route : '#/';
   for (const tab of tabs) {
     if (tab.getAttribute('href') === currentTab) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');
@@ -356,14 +530,16 @@ function render({ focus = false } = {}) {
   } else if (currentTab === '#/grocery') {
     screen.replaceChildren(...grocery());
   } else if (currentTab === '#/add') {
-    screen.replaceChildren(element('h1', {}, 'Add'), element('div', { class: 'panel placeholder' }, 'Coming in a later phase'));
+    screen.replaceChildren(...(editPath && !editing
+      ? [element('h1', {}, 'Device recipe not found'), element('a', { href: '#/add' }, 'Back to Add')]
+      : addRecipe(editing)));
   } else {
     screen.replaceChildren(...library());
   }
   screen.append(element('p', { class: 'storage-message', role: 'status' }, storageMessage));
   if (focus) {
     window.scrollTo(0, 0);
-    const heading = screen.querySelector('h1');
+    const heading = (saved && screen.querySelector('#device-recipe-saved')) || screen.querySelector('h1');
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
   }
@@ -378,11 +554,24 @@ window.addEventListener('pageshow', (event) => {
   if (event.persisted) void acquireWakeLock();
 });
 
+setupInstallHint();
+document.querySelector('.skip-link').addEventListener('click', (event) => {
+  event.preventDefault();
+  screen.focus();
+});
+
 try {
   const response = await fetch(new URL('../data/recipes.json', import.meta.url));
   if (!response.ok) throw new Error('Recipe catalog unavailable');
   catalog = await response.json();
-  render();
+  catalogRecipes = catalog.recipes;
+  refreshRecipes();
+  render({ focus: location.hash.startsWith('#/add') || location.hash.startsWith('#/recipe/local-') });
+  window.addEventListener('storage', (event) => {
+    if (event.key !== null && event.key !== localKey) return;
+    refreshRecipes();
+    if (!screen.querySelector('form')) render();
+  });
   window.addEventListener('hashchange', () => render({ focus: true }));
 } catch (error) {
   screen.replaceChildren(element('p', { role: 'alert' }, 'Could not load recipes. Reload to try again.'));
@@ -390,5 +579,5 @@ try {
 }
 
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(console.error);
+  setupWorkerUpdates(navigator.serviceWorker).catch(console.error);
 }

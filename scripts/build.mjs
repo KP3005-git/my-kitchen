@@ -27,6 +27,9 @@ for (const entry of ['index.html', 'manifest.json', 'src', 'assets', 'data']) {
   await cp(join(root, entry), join(dist, entry), { recursive: true });
 }
 
+await mkdir(join(dist, 'scripts'));
+await cp(join(root, 'scripts/privacy.mjs'), join(dist, 'scripts/privacy.mjs'));
+
 const files = (await readdir(dist, { recursive: true, withFileTypes: true }))
   .filter((entry) => entry.isFile())
   .map((entry) => relative(dist, join(entry.parentPath, entry.name)).split(sep).join('/'))
