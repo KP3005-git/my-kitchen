@@ -15,3 +15,15 @@ jobs:
           node-version: 22
       - run: npm test
       - run: npm run build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.52.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Check the 390px layout and offline shell
+        run: |
+          node scripts/serve.mjs &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --fail --silent --retry 8 --retry-connrefused http://127.0.0.1:4173/my-kitchen/ > /dev/null
+          python scripts/phone-check.py

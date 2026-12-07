@@ -1,12 +1,12 @@
 # My Kitchen
 
-My Kitchen is Kaelen's personal cookbook app. It will be a vanilla PWA, like [Habit Tracker](https://github.com/KP3005-git/habit-tracker) and [The Library](https://github.com/KP3005-git/the-library), once the later phases land. The home-screen short name will be **Kitchen**.
+My Kitchen is Kaelen’s personal cookbook app. It is a vanilla PWA with the home-screen name **Kitchen**.
 
 This repo is public. It is **not published** to GitHub Pages yet. Do not enable Pages or deploy until Kaelen explicitly says to push it live.
 
 ## Status
 
-Phase 1 is the data sync. There is no UI yet. A sanitized `data/recipes.json` is built from a snapshot of Maria's cookbook Page (never from her live store, and never committed as raw Page source).
+Phase 2 includes the searchable recipe Library, recipe detail, serving scaler, cook mode, and offline access after the first load. Grocery and Add are placeholders for later phases. The Library uses the sanitized catalog in `data/recipes.json`.
 
 ## Local use
 
@@ -14,8 +14,10 @@ Node.js 22 or newer:
 
 ```sh
 npm test
-npm run build
+npm run dev
 ```
+
+Open <http://127.0.0.1:4173/my-kitchen/>.
 
 To rebuild the catalog from a local snapshot (Forge/Codex only, after Maria's Page is copied to the box):
 
