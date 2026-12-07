@@ -6,7 +6,7 @@ This repo is public. It is **not published** to GitHub Pages yet. Do not enable 
 
 ## Status
 
-Phase 2 includes the searchable recipe Library, recipe detail, serving scaler, cook mode, and offline access after the first load. Grocery and Add are placeholders for later phases. The Library uses the sanitized catalog in `data/recipes.json`.
+Phase 2 includes the searchable recipe Library, recipe detail, serving scaler, cook mode, and offline access after the first load. Grocery and Add are placeholders for later phases. The Library uses the sanitized catalog in `data/recipes.json`. The interface uses herb and citrus glass with layered lemon and sage light and a reduced-transparency mode.
 
 ## Local use
 

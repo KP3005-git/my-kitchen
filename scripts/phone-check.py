@@ -42,6 +42,7 @@ with sync_playwright() as playwright:
     expect(donuts).to_be_in_viewport()
     expect(page.get_by_text("Time not listed").first).to_be_visible()
     expect(page.locator(".recipe-card")).to_have_count(41)
+    expect(donuts).to_have_css("backdrop-filter", "blur(16px) saturate(1.22)")
     check_width(page)
     screenshot(page, "library")
 
