@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2efd9">
+  <title>My Kitchen</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./assets/icon-180.png">
+  <link rel="icon" href="./assets/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="./src/styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="brand">
+      <img src="./assets/icon-180.png" alt="" width="48" height="48">
+      <span>My Kitchen</span>
+    </header>
+    <nav class="tabs" aria-label="Kitchen">
+      <a href="#/" aria-current="page">Library</a>
+      <a href="#/grocery">Grocery</a>
+      <a href="#/add">Add</a>
+    </nav>
+    <main id="screen"><p role="status">Loading recipes…</p></main>
+  </div>
+</body>
+</html>
