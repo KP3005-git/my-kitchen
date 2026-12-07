@@ -4,23 +4,23 @@ export function baseServings(servings) {
 }
 
 const amount = String.raw`(?:\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)`;
-const quantity = new RegExp(String.raw`^(\s*(?:about\s+)?)(${amount})(?:(\s*(?:–|-|to)\s*)(${amount}))?(?=\s|$)`, 'i');
+export const quantity = new RegExp(String.raw`^(\s*(?:about\s+)?)(${amount})(?:(\s*(?:–|-|to)\s*)(${amount}))?(?=\s|$)`, 'i');
 
 function gcd(a, b) {
   return b ? gcd(b, a % b) : a;
 }
 
-function scaleAmount(value, base, servings) {
+export function amountFraction(value) {
   const [whole, fraction] = value.includes(' ') ? value.split(/\s+/) : ['0', value];
   let [numerator, denominator] = fraction.split('/').map(Number);
   if (denominator === undefined) {
     denominator = 10 ** (fraction.split('.')[1]?.length ?? 0);
     numerator = Math.round(numerator * denominator);
   }
-  if (!denominator) return value;
+  return [Number(whole) * denominator + numerator, denominator];
+}
 
-  numerator = (Number(whole) * denominator + numerator) * servings;
-  denominator *= base;
+export function formatAmount(numerator, denominator) {
   const divisor = gcd(numerator, denominator);
   numerator /= divisor;
   denominator /= divisor;
@@ -28,6 +28,11 @@ function scaleAmount(value, base, servings) {
   const remainder = numerator % denominator;
   if (!remainder) return String(integer);
   return `${integer ? integer + ' ' : ''}${remainder}/${denominator}`;
+}
+
+function scaleAmount(value, base, servings) {
+  const [numerator, denominator] = amountFraction(value);
+  return denominator ? formatAmount(numerator * servings, denominator * base) : value;
 }
 
 export function scaleIngredient(ingredient, base, servings) {

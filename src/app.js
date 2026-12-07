@@ -2,11 +2,18 @@ import { courses, filterRecipes, statuses } from './library.js';
 import { dislikeFlags } from './flags.js';
 import { listed } from './recipe.js';
 import { baseServings, scaleIngredient } from './scale.js';
+import { buildGrocery, groceryItemText, groceryText, loadGrocery, saveGrocery, selectRecipe } from './grocery.js';
 
 const screen = document.querySelector('#screen');
 const tabs = [...document.querySelectorAll('.tabs a')];
 const filters = { query: '', course: 'All', status: 'All' };
 const servingCounts = new Map();
+const deviceStore = {
+  getItem: (key) => localStorage.getItem(key),
+  setItem: (key, value) => localStorage.setItem(key, value),
+};
+const groceryState = loadGrocery(deviceStore);
+let storageMessage = '';
 let catalog;
 let cookId;
 let stepIndex = 0;
@@ -34,8 +41,37 @@ function recipePath(recipe) {
   return '#/recipe/' + encodeURIComponent(recipe.id);
 }
 
+function persistGrocery() {
+  storageMessage = saveGrocery(deviceStore, groceryState)
+    ? '' : 'Grocery changes could not be saved on this device.';
+  screen.querySelector('.storage-message').textContent = storageMessage;
+}
+
+function groceryToggle(recipe, detail = false) {
+  const toggle = button('', () => {
+    if (groceryState.selections.has(recipe.id)) {
+      groceryState.selections.delete(recipe.id);
+    } else {
+      selectRecipe(groceryState.selections, recipe, servingCounts.get(recipe.id));
+    }
+    persistGrocery();
+    update();
+  }, { class: detail ? 'grocery-toggle' : 'card-grocery' });
+
+  function update() {
+    const selected = groceryState.selections.has(recipe.id);
+    const label = selected ? 'Remove from grocery' : 'Add to grocery';
+    toggle.textContent = label;
+    toggle.setAttribute('aria-label', `${label}: ${recipe.name}`);
+    toggle.classList.toggle('primary', !selected);
+  }
+
+  update();
+  return toggle;
+}
+
 function card(recipe) {
-  return element('li', {}, element('a', { class: 'recipe-card', href: recipePath(recipe) },
+  return element('li', { class: 'card' }, element('a', { class: 'recipe-card', href: recipePath(recipe) },
     element('span', { class: 'course' }, recipe.course),
     element('span', { class: 'card-title' }, recipe.name),
     element('span', { class: 'card-meta' },
@@ -43,7 +79,7 @@ function card(recipe) {
       element('span', { class: recipe.status === 'Tried and liked' ? 'liked' : 'status' }, recipe.status),
     ),
     flags(recipe),
-  ));
+  ), groceryToggle(recipe));
 }
 
 function library() {
@@ -112,12 +148,13 @@ function detail(recipe) {
     ...(Array.isArray(method) ? [
       element('a', { href: recipePath(recipe) + '/cook', class: 'primary' }, 'Start cooking', element('span', { 'aria-hidden': 'true' }, '→')),
     ] : []),
+    groceryToggle(recipe, true),
   );
 
   const ingredientsSection = section('Ingredients');
   if (Array.isArray(ingredients)) {
     const list = element('ul', { class: 'ingredient-list' });
-    let current = servingCounts.get(recipe.id) ?? base;
+    let current = servingCounts.get(recipe.id) ?? groceryState.selections.get(recipe.id) ?? base;
     if (base) {
       const value = element('output', { 'aria-label': 'Servings' });
       const decrease = button('−', () => change(-1), { 'aria-label': 'Decrease servings' });
@@ -125,6 +162,10 @@ function detail(recipe) {
       function change(delta) {
         current += delta;
         servingCounts.set(recipe.id, current);
+        if (groceryState.selections.has(recipe.id)) {
+          selectRecipe(groceryState.selections, recipe, current);
+          persistGrocery();
+        }
         update();
       }
       function update() {
@@ -158,6 +199,82 @@ function detail(recipe) {
     section('Why', element('p', {}, listed(recipe.why, 'Why'))),
     section('Source', element('p', {}, listed(recipe.source, 'Source')),
       ...(recipe.href ? [element('a', { href: recipe.href }, recipe.hrefLabel || 'Open source')] : [])),
+  ];
+}
+
+function grocery() {
+  const list = buildGrocery(catalog, groceryState);
+  const title = element('h1', {}, 'Grocery');
+  if (!list.recipes.length) {
+    return [title, element('p', { class: 'panel' }, 'Add recipes from the Library or a recipe detail to build your grocery list.')];
+  }
+
+  function removeRecipe(id) {
+    if (id) groceryState.selections.delete(id);
+    else groceryState.selections.clear();
+    persistGrocery();
+    render({ focus: true });
+  }
+
+  const selected = section('Selected recipes',
+    element('ul', { class: 'grocery-rows' }, list.recipes.map((recipe) =>
+      element('li', { class: 'selected-recipe' },
+        element('div', {}, element('a', { href: recipePath(recipe) }, recipe.name),
+          recipe.selectedServings ? element('small', {}, `${recipe.selectedServings} ${recipe.selectedServings === 1 ? 'serving' : 'servings'}`) : '',
+          recipe.ingredients?.some((line) => line.trim()) ? '' : element('small', {}, 'No ingredients listed')),
+        button('Remove', () => removeRecipe(recipe.id), { 'aria-label': `Remove ${recipe.name}` }),
+      ))),
+  );
+  const status = element('p', { role: 'status', class: 'copy-status' });
+  const fallback = element('textarea', { 'aria-label': 'Grocery list text', readonly: '', hidden: '', rows: '6' });
+  const copy = button('Copy list', async () => {
+    const text = groceryText(buildGrocery(catalog, groceryState));
+    try {
+      await navigator.clipboard.writeText(text);
+      fallback.hidden = true;
+      status.textContent = 'List copied.';
+    } catch {
+      status.textContent = 'Copy unavailable. Select and copy the list below.';
+      fallback.value = text;
+      fallback.hidden = false;
+      fallback.focus();
+      fallback.select();
+    }
+  }, { class: 'primary' });
+  selected.append(
+    element('div', { class: 'grocery-actions' },
+      ...(list.groups.length || list.staples.length ? [copy] : []),
+      button('Clear recipes', () => removeRecipe()),
+    ),
+    status, fallback,
+  );
+
+  const groups = list.groups.map(({ name, items }) => section(name,
+    element('ul', { class: 'grocery-rows' }, items.map((item) => element('li', {}, groceryItemText(item)))),
+  ));
+
+  const staples = section('Relevant staples', element('ul', { class: 'grocery-rows' },
+    list.staples.map((staple) => {
+      const checkbox = element('input', { type: 'checkbox', 'aria-label': `Already have it: ${staple.name}` });
+      checkbox.checked = staple.owned;
+      checkbox.addEventListener('change', () => {
+        if (checkbox.checked) groceryState.owned.add(staple.id);
+        else groceryState.owned.delete(staple.id);
+        persistGrocery();
+        fallback.hidden = true;
+        status.textContent = '';
+      });
+      return element('li', { class: 'staple' },
+        element('strong', {}, staple.name),
+        staple.tiers.map((tier) => element('p', { class: 'tier-note' }, tier)),
+        element('label', {}, checkbox, 'Already have it'),
+      );
+    }),
+  ));
+
+  return [title, selected,
+    ...(groups.length ? groups : [element('p', { class: 'panel recipe-section' }, 'No ingredients are listed for the selected recipes.')]),
+    ...(list.staples.length ? [staples] : []),
   ];
 }
 
@@ -236,12 +353,14 @@ function render({ focus = false } = {}) {
     screen.replaceChildren(...(cookId ? cook(recipe) : detail(recipe)));
   } else if (path) {
     screen.replaceChildren(element('h1', {}, 'Recipe not found'), element('a', { href: '#/' }, 'Back to Library'));
-  } else if (currentTab !== '#/') {
-    const name = currentTab === '#/grocery' ? 'Grocery' : 'Add';
-    screen.replaceChildren(element('h1', {}, name), element('div', { class: 'panel placeholder' }, 'Coming in a later phase'));
+  } else if (currentTab === '#/grocery') {
+    screen.replaceChildren(...grocery());
+  } else if (currentTab === '#/add') {
+    screen.replaceChildren(element('h1', {}, 'Add'), element('div', { class: 'panel placeholder' }, 'Coming in a later phase'));
   } else {
     screen.replaceChildren(...library());
   }
+  screen.append(element('p', { class: 'storage-message', role: 'status' }, storageMessage));
   if (focus) {
     window.scrollTo(0, 0);
     const heading = screen.querySelector('h1');

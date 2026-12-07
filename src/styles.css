@@ -182,3 +182,35 @@ progress { display: block; width: 100%; height: 8px; margin-top: 8px; accent-col
 
   body { background-image: none; }
 }
+
+.card { display: flex; flex-direction: column; align-items: stretch; }
+.recipe-card { flex: 1; }
+.card-grocery { align-self: start; margin: 6px 0 3px; }
+.grocery-toggle { margin-top: 8px; min-width: 100%; }
+.detail-heading button.grocery-toggle { justify-content: center; }
+
+.grocery-rows { display: grid; margin: 0; padding: 0; list-style: none; }
+.grocery-rows li { padding: 7px 0; }
+.grocery-rows li + li { border-top: 1px solid var(--edge); }
+.selected-recipe { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.selected-recipe button { flex: none; white-space: nowrap; }
+.selected-recipe a { font-weight: 750; }
+.selected-recipe small { display: block; color: var(--muted); font-size: .82rem; }
+.grocery-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.copy-status:not(:empty), .storage-message:not(:empty) { margin-top: 8px; }
+
+.recipe-section textarea {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--inset-surface);
+  color: inherit;
+  font: inherit;
+}
+
+.staple label { display: flex; align-items: center; gap: 8px; min-height: 44px; width: fit-content; cursor: pointer; }
+.staple input { width: 18px; height: 18px; margin: 0; accent-color: var(--deep-herb); }
+.staple:has(input:checked) strong { text-decoration: line-through; }
+.tier-note { color: var(--deep-herb); font-size: .88rem; }
