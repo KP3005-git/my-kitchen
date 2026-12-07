@@ -1,0 +1,99 @@
+import { Page, Section, Text } from "grok/canvas";
+
+const UNKNOWN = "Not yet known";
+
+const RECIPES = [
+  {
+    id: "banana-donuts",
+    name: "2-Ingredient Banana Donuts",
+    status: "Suggested",
+    course: "Breakfast",
+    time: "About 15 minutes",
+    servings: "About 5 donuts",
+    cost: UNKNOWN,
+    ingredients: ["1 banana", "3/4 cup self-rising flour"],
+    steps: [
+      { title: "Mash the banana", detail: "Mash 1 banana with a fork." },
+    ],
+    substitutions: UNKNOWN,
+    storage: UNKNOWN,
+    why: "The creator said it tastes like cinnamon banana bread.",
+    source: "Saved from TikTok on Dec 2, 2026.",
+    href: "https://www.tiktok.com/@timthetankofficial/video/7707453349410426143",
+    hrefLabel: "Watch on TikTok",
+  },
+  {
+    id: "oats-base",
+    name: "High-protein overnight oats",
+    status: "Tried and liked",
+    course: "Breakfast",
+    time: UNKNOWN,
+    servings: UNKNOWN,
+    cost: "Not yet known",
+    ingredients: ["Oats", "Greek yogurt"],
+    steps: [],
+    substitutions: "Keep apple slices as a staple.",
+    storage: UNKNOWN,
+    why: "You made this on Oct 18, 2026 and loved it the next day.",
+    source: "Loved Oct 18–19, 2026. Path /cursor/stores/store-example/recipes/ should be stripped.",
+  },
+];
+
+export default function App() {
+  return (
+    <Page title="Kaelen's Cookbook">
+      <PageMeta>{`${RECIPES.length} recipes · updated Dec 6, 2026`}</PageMeta>
+      <Section heading="Kitchen notes">
+        <Properties
+          items={[
+            { label: "Shop", value: "Walmart online pickup, Sundays" },
+            { label: "Food budget", value: "$75 target, $100 max per week." },
+            { label: "Equipment", value: "Air fryer, stove, microwave, waffle iron, and a crock pot" },
+            { label: "Meal-prep rhythm", value: "Weekly plans use overlapping ingredients." },
+          ]}
+        />
+      </Section>
+      <Section heading="What I like / what I don't">
+        <ProsCons
+          prosHeading="What I like"
+          consHeading="What I don't"
+          pros={[
+            "Apple slices in overnight oats",
+            "Mild, mostly Asian-style meals",
+          ]}
+          cons={[
+            "Spicy food — you do not handle it well, so meals stay mild",
+          ]}
+        />
+      </Section>
+      <Section heading="Grocery companion">
+        <Text>
+          These are staples that show up in more than one recipe, grouped the way a Walmart pickup list is organized.
+        </Text>
+      </Section>
+      <Section heading="Produce">
+        <BulletList
+          items={[
+            "Apples — favorite overnight-oats add-in",
+            "Bananas — base oats and banana donuts",
+          ]}
+        />
+      </Section>
+      <Section heading="Meat and eggs">
+        <BulletList items={["Eggs — boxed waffles"]} />
+      </Section>
+      <Section heading="Week-level grocery estimates">
+        <BulletList
+          items={[
+            "Week of Oct 19: about $57 core, estimate",
+          ]}
+        />
+      </Section>
+      <Section heading="Add a recipe">
+        <Text>
+          To add something, tell Maria the recipe.
+        </Text>
+      </Section>
+    </Page>
+  );
+}
