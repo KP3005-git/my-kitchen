@@ -31,3 +31,7 @@ self.addEventListener('fetch', (event) => {
     return (await cache.match(new URL(file, scope))) ?? fetch(request);
   })());
 });
+
+self.addEventListener('message', (event) => {
+  if (event.data === 'SKIP_WAITING') event.waitUntil(self.skipWaiting());
+});

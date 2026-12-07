@@ -15,9 +15,9 @@ export const BLOCKED_PATTERNS = [
 ];
 
 const STRIP_RULES = [
-  /\/cursor\/stores\/[^\s)"']*/g,
-  /\/home\/box\/[^\s)"']*/g,
-  /\/agent-data\/[^\s)"']*/g,
+  /\/cursor\/stores\/[^\s)"']*/gi,
+  /\/home\/box\/[^\s)"']*/gi,
+  /\/agent-data\/[^\s)"']*/gi,
   /SendToAgent[^\n.]*/gi,
   /question card[^\n.]*/gi,
   /staff[ -]?reports?[^\n.]*/gi,
