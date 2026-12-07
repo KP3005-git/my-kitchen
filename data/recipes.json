@@ -1,0 +1,971 @@
+{
+  "name": "My Kitchen",
+  "shortName": "Kitchen",
+  "sourcePage": "https://cursor.com/canvas/store-/",
+  "sourceSnapshot": "page-source.txt",
+  "sourceUpdated": "2026-12-06",
+  "kitchen": {
+    "shop": "Walmart online pickup, Sundays",
+    "foodBudget": "$75 target, $100 max per week. These are the grocery targets used in the meal plans. Bob also tracks a $100 weekly food budget and a $130 Monday–Sunday variable budget that includes more than food.",
+    "equipment": "Air fryer, stove, microwave, waffle iron, and a crock pot",
+    "mealPrepRhythm": "Weekly plans use overlapping ingredients, work lunches that reheat, and a Friday takeout-style fakeout dinner. The Sunday meal-plan routine has been paused since Nov 22, 2026, until you say to resume it."
+  },
+  "likes": [
+    "Apple slices in overnight oats — the favorite add-in, from Oct 19, 2026",
+    "New oat flavors every week, while keeping apple as a staple",
+    "High-protein overnight oats with oats, Greek yogurt, milk, and banana — made Oct 18 and loved Oct 19",
+    "Mild, mostly Asian-style meals",
+    "Affordable, filling, flavorful high-protein food, without wasting money on groceries or takeout",
+    "Experimenting, and making sauces or meals from what is already at home"
+  ],
+  "dislikes": [
+    "Spicy food — you do not handle it well, so meals stay mild",
+    "The flavoring on Campbell's chicken pot pie soup, which you found bland on Dec 3, 2026"
+  ],
+  "grocery": {
+    "note": "These are staples that show up in more than one recipe, grouped the way a Walmart pickup list is organized. This is a shopping companion, not a record of what was bought or what is in the kitchen now. Where a cheaper or upgraded option is already in the history, it is noted. No item prices are listed unless they were recorded, and week-level grocery estimates are labeled as estimates.",
+    "departments": [
+      {
+        "id": "produce",
+        "name": "Produce",
+        "items": [
+          "Apples — favorite overnight-oats add-in, used across the oat rotation",
+          "Bananas — base oats, banana donuts, and the Oct 19 yogurt breakfast",
+          "Onion, carrots, and potatoes — mild Japanese chicken curry; onion also shows up in several bowl dinners",
+          "Garlic and ginger — sweet soy beef, and the usual base for the mild Asian bowls",
+          "Broccoli — teriyaki bowls, honey ginger salmon, and the Oct 28 fried rice (frozen is already in that recipe)",
+          "Shredded cabbage — optional crunch for pinwheels"
+        ]
+      },
+      {
+        "id": "meat-and-eggs",
+        "name": "Meat and eggs",
+        "items": [
+          "Chicken thighs — used in several weekly lunches and the Japanese curry (a budget-friendly cut in those plans)",
+          "Chicken breast or deli chicken — pinwheels; protein math differs, so use the package label for deli slices",
+          "Ground beef — sweet soy ramen, sweet soy fried rice, keema curry, Mongolian noodles, and bulgogi",
+          "Ground turkey — egg roll bowls",
+          "Eggs — fried rice, jammy egg on keema, boxed waffles, and the Oct 19 breakfast",
+          "Salmon — honey ginger soy dinners; frozen fillets were the plan for keeping cost down",
+          "Optional pinwheel extras: cooked bacon"
+        ]
+      },
+      {
+        "id": "dairy",
+        "name": "Dairy",
+        "items": [
+          "Plain Greek yogurt — high-protein oats, and the protein swap in grape salad",
+          "Milk or almond milk — oats and the waffle method. Sweetened or vanilla almond milk will taste sweeter in waffles",
+          "Cheddar — pinwheels; Swiss was the honey-mustard variation",
+          "Butter — boxed waffles without oil, and the optional banana-donut finish"
+        ]
+      },
+      {
+        "id": "bread-and-dry-goods",
+        "name": "Bread and dry goods",
+        "items": [
+          "Old-fashioned oats — the breakfast staple",
+          "Rice, including jasmine — almost every bowl lunch and dinner",
+          "Burrito-size tortillas — pinwheels; regular tortillas, not specialty protein wraps",
+          "Self-rising flour — banana donuts",
+          "Mild Japanese curry roux, such as Golden Curry — chicken curry",
+          "Brown sugar — sweet soy sauces and coffee",
+          "Waffle mix — only if you are making the boxed waffles"
+        ]
+      },
+      {
+        "id": "sauces-spices-and-frozen",
+        "name": "Sauces, spices, and frozen",
+        "items": [
+          "Soy sauce, sesame oil, honey, mayo, and mustard — used across bowls, pinwheels, and the hot honey drizzle",
+          "Black pepper, steak seasoning, minced onion, garlic powder, crushed red pepper, and Worcestershire — the soup-seasoning pantry you already had on the December calls",
+          "Cinnamon sugar and vanilla — optional finishes for donuts and pineapple oats",
+          "Frozen broccoli and frozen pineapple — already in written recipes",
+          "Frozen salmon fillets — the cost-saving option named for the salmon dinners"
+        ]
+      }
+    ],
+    "weekEstimates": [
+      "Week of Oct 19: about $57 core, or $69 with pantry staples, estimate",
+      "Week of Oct 26: about $51 core, or about $75 with pantry restock, estimate, about $2.86 a meal",
+      "Week of Nov 2: about $63 core, or about $87 with a full pantry restock, estimate, roughly $3.50 a meal",
+      "Week of Nov 9: about $60 before pantry restocks, or about $77 with optional items, estimate",
+      "Week of Nov 16: about $65 core, or about $85 with a pantry restock, estimate"
+    ]
+  },
+  "recipes": [
+    {
+      "id": "banana-donuts",
+      "name": "2-Ingredient Banana Donuts",
+      "status": "Suggested",
+      "course": "Breakfast",
+      "time": "About 15 minutes, including 10 minutes in the air fryer",
+      "servings": "About 5 donuts (the number made in the video)",
+      "cost": null,
+      "ingredients": [
+        "1 banana",
+        "3/4 cup self-rising flour",
+        "Optional finish, not part of the 2 ingredients: a little melted butter and cinnamon sugar"
+      ],
+      "steps": [
+        {
+          "title": "Mash the banana",
+          "detail": "Mash 1 banana with a fork."
+        },
+        {
+          "title": "Add the flour",
+          "detail": "Add 3/4 cup self-rising flour. Whisk, then knead by hand into a dough."
+        },
+        {
+          "title": "Shape",
+          "detail": "Roll the dough into balls. The video made about 5."
+        },
+        {
+          "title": "Air fry",
+          "detail": "Air fry at 350°F for 10 minutes."
+        },
+        {
+          "title": "Optional finish",
+          "detail": "Toss in a little melted butter and cinnamon sugar. This is an optional finish, not one of the 2 ingredients."
+        }
+      ],
+      "substitutions": null,
+      "storage": null,
+      "why": "The creator, Tim the Tank, said it tastes like cinnamon banana bread.",
+      "source": "Saved from TikTok on Dec 2, 2026. Method taken from the video's own captions, not guessed. Calories and cost are not yet known.",
+      "href": "https://www.tiktok.com/@timthetankofficial/video/7707453349410426143",
+      "hrefLabel": "Watch on TikTok"
+    },
+    {
+      "id": "brown-sugar-coffee",
+      "name": "Brown sugar coffee",
+      "status": "Suggested",
+      "course": "Breakfast",
+      "time": "About 1 minute",
+      "servings": "1 cup",
+      "cost": null,
+      "ingredients": [
+        "1 cup hot coffee",
+        "About 1 teaspoon brown sugar"
+      ],
+      "steps": [
+        {
+          "title": "Stir it in hot",
+          "detail": "Start with about 1 teaspoon of brown sugar and stir it in while the coffee is hot so it dissolves. Taste and add a little more if you want it sweeter."
+        }
+      ],
+      "substitutions": "White sugar will sweeten it the same way, without the caramel-molasses note.",
+      "storage": "Drink it fresh.",
+      "why": "Brown sugar sweetens like white sugar, with a light caramel, molasses flavor.",
+      "source": "Answered on Dec 6, 2026. About 15 calories for 1 teaspoon is an estimate.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "oats-base",
+      "name": "High-protein overnight oats",
+      "status": "Tried and liked",
+      "course": "Breakfast",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [
+        "Oats",
+        "Greek yogurt",
+        "Milk",
+        "Banana",
+        "Apple slices, the favorite add-in"
+      ],
+      "steps": [],
+      "substitutions": "Keep apple slices as a staple and rotate in other fruits and flavors.",
+      "storage": null,
+      "why": "You made this on Oct 18, 2026 and loved it the next day. Apple slices are the favorite part.",
+      "source": "Loved Oct 18–19, 2026. Exact measurements are not yet in the written record. Later flavored jars, including Pineapple Vanilla, use measured amounts you can copy.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "oats-pineapple",
+      "name": "Pineapple Vanilla Overnight Oats",
+      "status": "Suggested",
+      "course": "Breakfast",
+      "time": "5 minutes prep, then at least 6 hours in the fridge",
+      "servings": "1 jar",
+      "cost": null,
+      "ingredients": [
+        "1/2 cup old-fashioned oats",
+        "3/4 cup plain Greek yogurt",
+        "1/3 cup milk or almond milk",
+        "1/2 cup frozen pineapple, chopped into small pieces",
+        "1/4 teaspoon vanilla extract, optional",
+        "1 teaspoon honey, optional — taste first if your milk is sweetened",
+        "1 tablespoon shredded coconut, optional"
+      ],
+      "steps": [
+        {
+          "title": "Mix the base",
+          "detail": "Mix the oats, yogurt, milk, and vanilla in a jar."
+        },
+        {
+          "title": "Add pineapple",
+          "detail": "Stir in the pineapple straight from frozen. Cover and refrigerate overnight, at least 6 hours."
+        },
+        {
+          "title": "Finish in the morning",
+          "detail": "Stir in the morning. Add a splash of milk if it is too thick, and honey if needed."
+        }
+      ],
+      "substitutions": "Milk or almond milk both work. If the milk is already sweetened, taste before adding honey.",
+      "storage": "Make 2–3 jars at a time and eat within 3 days. Leave the pineapple frozen until mixing; its juice adds sweetness as it thaws.",
+      "why": "Creamy, fruity, and high in protein. About 23–27 g protein with Greek yogurt, depending on brands and milk.",
+      "source": "Written up Nov 8, 2026, after you asked for a frozen pineapple overnight oats recipe. The last line of the original note was cut off in the saved record after “its juice adds sweet”.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "oats-apple-cinnamon-pb",
+      "name": "Apple Cinnamon PB Crunch overnight oats",
+      "status": "Suggested",
+      "course": "Breakfast",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": "Apple stays the favorite add-in; this was one of three new flavors for the week.",
+      "source": "Suggested for the week of Nov 16, 2026. Full ingredients and steps are not yet in the written record. Do not repeat this flavor in a later week unless you ask to.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "oats-banana-bread",
+      "name": "Banana Bread overnight oats",
+      "status": "Suggested",
+      "course": "Breakfast",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": null,
+      "source": "Suggested for the week of Nov 16, 2026. Full ingredients and steps are not yet in the written record. Do not repeat this flavor in a later week unless you ask to.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "oats-cranberry-orange",
+      "name": "Cranberry Orange overnight oats",
+      "status": "Suggested",
+      "course": "Breakfast",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": null,
+      "source": "Suggested for the week of Nov 16, 2026. Full ingredients and steps are not yet in the written record. Do not repeat this flavor in a later week unless you ask to.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "oats-apple-pie",
+      "name": "Apple Pie overnight oats",
+      "status": "Suggested",
+      "course": "Breakfast",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": "Apple stays the favorite add-in; this was one of three new flavors for the week.",
+      "source": "Suggested for the week of Oct 26, 2026. Full ingredients and steps are not yet in the written record. Do not repeat this flavor in a later week unless you ask to.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "oats-strawberry",
+      "name": "Strawberry Shortcake overnight oats",
+      "status": "Suggested",
+      "course": "Breakfast",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": null,
+      "source": "Suggested for the week of Oct 26, 2026. Full ingredients and steps are not yet in the written record. Do not repeat this flavor in a later week unless you ask to.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "oats-chocolate-pb",
+      "name": "Chocolate Peanut Butter overnight oats",
+      "status": "Suggested",
+      "course": "Breakfast",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": null,
+      "source": "Suggested for the week of Oct 26, 2026. Full ingredients and steps are not yet in the written record. Do not repeat this flavor in a later week unless you ask to.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "oats-blueberry-lemon",
+      "name": "Blueberry Lemon Cheesecake overnight oats",
+      "status": "Suggested",
+      "course": "Breakfast",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": null,
+      "source": "Suggested for the week of Nov 2, 2026. Full ingredients and steps are not yet in the written record. Do not repeat this flavor in a later week unless you ask to.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "oats-peach",
+      "name": "Peach Cobbler overnight oats",
+      "status": "Suggested",
+      "course": "Breakfast",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": null,
+      "source": "Suggested for the week of Nov 2, 2026. Full ingredients and steps are not yet in the written record. Do not repeat this flavor in a later week unless you ask to.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "oats-mango",
+      "name": "Mango Coconut overnight oats",
+      "status": "Suggested",
+      "course": "Breakfast",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": null,
+      "source": "Suggested for the week of Nov 2, 2026. Full ingredients and steps are not yet in the written record. Do not repeat this flavor in a later week unless you ask to.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "oats-caramel-apple",
+      "name": "Caramel Apple Crunch overnight oats",
+      "status": "Suggested",
+      "course": "Breakfast",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": "Apple stays the favorite add-in; this was one of three new flavors for the week.",
+      "source": "Suggested for the week of Nov 9, 2026. Full ingredients and steps are not yet in the written record. Do not repeat this flavor in a later week unless you ask to.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "oats-pumpkin",
+      "name": "Pumpkin Pie overnight oats",
+      "status": "Suggested",
+      "course": "Breakfast",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": null,
+      "source": "Suggested for the week of Nov 9, 2026. Full ingredients and steps are not yet in the written record. Do not repeat this flavor in a later week unless you ask to.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "oats-cherry",
+      "name": "Cherry Vanilla Walnut overnight oats",
+      "status": "Suggested",
+      "course": "Breakfast",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": null,
+      "source": "Suggested for the week of Nov 9, 2026. Full ingredients and steps are not yet in the written record. Do not repeat this flavor in a later week unless you ask to.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "yogurt-banana-eggs",
+      "name": "Greek yogurt, bananas, and hard-boiled eggs",
+      "status": "Suggested",
+      "course": "Breakfast",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [
+        "Greek yogurt",
+        "Bananas",
+        "Hard-boiled eggs"
+      ],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": null,
+      "source": "Breakfast for the week of Oct 19, 2026. Amounts and method are not yet in the written record.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "boxed-waffles",
+      "name": "Boxed waffles without oil",
+      "status": "Suggested",
+      "course": "Breakfast",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [
+        "2 cups waffle mix, from the box you were using",
+        "1 cup cool water, or 1 cup milk or almond milk",
+        "1 egg",
+        "2 tablespoons melted butter, in place of the 2 tablespoons oil on the box, if you have butter"
+      ],
+      "steps": [
+        {
+          "title": "If you have butter",
+          "detail": "Use 2 tablespoons melted butter instead of the 2 tablespoons oil on the box. Let it cool slightly, then mix it with 2 cups mix, 1 cup cool water, and 1 egg."
+        },
+        {
+          "title": "If you use milk instead of water",
+          "detail": "Milk or almond milk can replace the water, but neither replaces the oil. You can make them with 2 cups mix, 1 cup milk, and 1 egg, skipping the oil. They will be less crisp and may stick more."
+        },
+        {
+          "title": "Rest and cook",
+          "detail": "Rest the batter for 2 minutes, fully preheat the waffle iron, and lightly butter the iron, or use cooking spray if you have it."
+        }
+      ],
+      "substitutions": "Sweetened almond milk, especially vanilla, will make them a little sweeter. Unsweetened almond milk mostly adds a subtle nutty flavor, not sweetness. Use the same 1 cup either way.",
+      "storage": null,
+      "why": null,
+      "source": "Walked through on Nov 8, 2026, while you were making waffles and did not have oil.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "pinwheels",
+      "name": "Chicken-and-cheddar pinwheels",
+      "status": "Suggested",
+      "course": "Lunch",
+      "time": "About 10 minutes, plus 30 minutes in the fridge if you are slicing them",
+      "servings": "1 lunch, or scale to 5",
+      "cost": null,
+      "ingredients": [
+        "1 large burrito-size tortilla",
+        "5 oz cooked chicken breast, finely chopped or shredded",
+        "1 oz cheddar cheese",
+        "1 tablespoon mayo",
+        "1–2 teaspoons mustard",
+        "Optional: a little shredded cabbage for crunch"
+      ],
+      "steps": [
+        {
+          "title": "Mix the filling",
+          "detail": "Mix the chicken, mayo, and mustard."
+        },
+        {
+          "title": "Fill and roll",
+          "detail": "Spread over the tortilla, leaving a 1-inch border, add the cheese, and roll tightly."
+        },
+        {
+          "title": "Chill or pack whole",
+          "detail": "Refrigerate for 30 minutes, then slice into pinwheels, or leave the wrap whole until lunchtime so it does not dry out."
+        }
+      ],
+      "substitutions": "Regular tortillas are fine; no need to pay extra for protein wraps. For five lunches, use 25 oz cooked chicken, 5 tortillas, and 5 oz cheese, with mayo and mustard scaled from the one-lunch amounts (the written record cuts off after “5 t”). For variety, keep the chicken and tortillas and change the fillings: chicken ranch with cheddar, a little ranch, and shredded cabbage; chicken club with cheddar, cooked bacon, and mayo, adding tomato right before eating; or honey mustard chicken with Swiss, mustard mixed with a little honey, and shredded cabbage. Lowest extra cost: one cheese you like, a small bottle of ranch, and a bag of shredded cabbage. Protein was first estimated at roughly 50–55 g per lunch for cooked chicken breast; that estimate does not apply to deli-sliced chicken, which should be taken from the package label. The deli package weight was still an open question.",
+      "storage": "Leave the wrap whole until lunchtime if you want it to stay moist. Tomato, if using, goes on right before eating so the wrap does not get soggy.",
+      "why": "A high-protein lunch that uses chicken, mayo, and mustard you already had, plus tortillas and cheese.",
+      "source": "Written up Nov 8, 2026, and used as the updated lunch in the week of Nov 9 plan.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "japanese-chicken-curry",
+      "name": "Mild Japanese chicken curry rice",
+      "status": "Suggested",
+      "course": "Lunch",
+      "time": "About 40 minutes",
+      "servings": "5",
+      "cost": "About $2.60 per serving, estimate, not a checked price",
+      "ingredients": [
+        "2 lb boneless, skinless chicken thighs, cubed",
+        "1 onion, chopped",
+        "2 carrots, sliced",
+        "2 medium potatoes, cubed",
+        "1 small package mild Japanese curry roux, such as Golden Curry",
+        "Water, using the amount on the curry package",
+        "1 teaspoon cooking oil",
+        "5 cups cooked rice"
+      ],
+      "steps": [
+        {
+          "title": "Brown the chicken",
+          "detail": "Heat the oil in a large pot over medium-high heat. Brown the chicken for about 5 minutes."
+        },
+        {
+          "title": "Simmer",
+          "detail": "Add the vegetables and the package-directed water. Simmer. The rest of the steps are not yet in the written record."
+        }
+      ],
+      "substitutions": "A mild Japanese curry roux, such as Golden Curry, keeps the heat down.",
+      "storage": null,
+      "why": null,
+      "source": "Original lunch in the Nov 9–15, 2026 plan (Walmart list estimated at $60 before pantry restocks, or about $77 with optional items; prices not verified). Later that day the lunch was updated to chicken-and-cheddar pinwheels when you asked to meal-prep those instead.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "peanut-chicken",
+      "name": "Mild Thai-style peanut chicken thigh rice bowls",
+      "status": "Suggested",
+      "course": "Lunch",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": "Planned as a mild, high-protein lunch.",
+      "source": "Lunch for the week of Nov 16, 2026. The week's Walmart estimate was about $65 core, or about $85 with a pantry restock, with a Monday Nov 16 pickup. Those are estimates for the whole week, not a per-serving price for this bowl. Ingredients and steps are not yet in the written record.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "honey-garlic-chicken",
+      "name": "Honey garlic chicken and green bean rice bowls",
+      "status": "Suggested",
+      "course": "Lunch",
+      "time": null,
+      "servings": "5 lunches, Mon–Fri",
+      "cost": "About 520 calories and 50 g protein each, as planned; per-serving grocery cost not yet known",
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": null,
+      "source": "Lunch for the week of Oct 26, 2026. The week's Walmart estimate was about $51 core, or about $75 with pantry restock, about $2.86 a meal across 18 planned meals. Those are estimates, not checked prices. Ingredients and steps are not yet in the written record.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "yakitori-chicken",
+      "name": "Sweet soy yakitori-style chicken thigh rice bowls",
+      "status": "Suggested",
+      "course": "Lunch",
+      "time": null,
+      "servings": "5 lunches, Mon–Fri",
+      "cost": null,
+      "ingredients": [
+        "Chicken thighs",
+        "Stir-fry veggie blend",
+        "Rice",
+        "Sweet soy-style sauce (amounts not yet known)"
+      ],
+      "steps": [],
+      "substitutions": null,
+      "storage": "Planned to reheat well for work.",
+      "why": null,
+      "source": "Lunch for the week of Nov 2, 2026. The week's Walmart estimate was about $63 core, or about $87 with a full pantry restock, roughly $3.50 a meal. Those are estimates, not verified. Ingredients and steps are not yet in the written record.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "teriyaki-chicken",
+      "name": "Teriyaki chicken and broccoli rice bowls",
+      "status": "Suggested",
+      "course": "Lunch",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": null,
+      "source": "Lunch for the week of Oct 19, 2026. The week's Walmart estimate was about $57 core, or $69 with pantry staples. Those are estimates. Ingredients and steps are not yet in the written record.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "keema-curry",
+      "name": "Japanese ground-beef keema curry with jammy egg",
+      "status": "Suggested",
+      "course": "Dinner",
+      "time": null,
+      "servings": "Mon–Thu dinners, week of Nov 16",
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": null,
+      "source": "Dinner for the week of Nov 16, 2026. Ingredients and steps are not yet in the written record.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "katsu",
+      "name": "Air-fryer chicken katsu bowl",
+      "status": "Suggested",
+      "course": "Dinner",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": "Friday fakeout dinner, planned so Friday is a takeout-style night at home.",
+      "source": "Friday dinner for the week of Nov 16, 2026. Ingredients and steps are not yet in the written record.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "turkey-egg-roll",
+      "name": "Ground turkey egg roll bowls",
+      "status": "Suggested",
+      "course": "Dinner",
+      "time": null,
+      "servings": "Mon–Thu dinners, week of Oct 26",
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": null,
+      "source": "Dinner for the week of Oct 26, 2026. Ingredients and steps are not yet in the written record.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "orange-chicken",
+      "name": "Air-fryer orange chicken",
+      "status": "Suggested",
+      "course": "Dinner",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": "Friday fakeout dinner, planned so Friday is a takeout-style night at home.",
+      "source": "Friday dinner for the week of Oct 26, 2026. Ingredients and steps are not yet in the written record.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "mongolian-beef",
+      "name": "Mild Mongolian ground beef noodle bowls with edamame",
+      "status": "Suggested",
+      "course": "Dinner",
+      "time": null,
+      "servings": "Mon–Thu dinners, week of Nov 2",
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": "Planned mild, to match how you handle spice.",
+      "source": "Dinner for the week of Nov 2, 2026. Ingredients and steps are not yet in the written record.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "hibachi-chicken",
+      "name": "Home hibachi chicken night",
+      "status": "Suggested",
+      "course": "Dinner",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": "Friday fakeout dinner, planned so Friday is a takeout-style night at home.",
+      "source": "Friday dinner for the week of Nov 2, 2026. Ingredients and steps are not yet in the written record.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "honey-ginger-salmon",
+      "name": "Air-fryer honey ginger soy salmon with broccoli and rice",
+      "status": "Suggested",
+      "course": "Dinner",
+      "time": null,
+      "servings": "Mon–Thu dinners, week of Nov 9",
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": "Frozen fillets were the plan for keeping cost down, from an earlier note about a salmon night.",
+      "storage": null,
+      "why": null,
+      "source": "Dinner in the updated week of Nov 9, 2026 plan. Ingredients and steps are not yet in the written record.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "lo-mein",
+      "name": "Takeout-style chicken lo mein",
+      "status": "Suggested",
+      "course": "Dinner",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": "Friday fakeout dinner, planned so Friday is a takeout-style night at home.",
+      "source": "Friday dinner in the updated week of Nov 9, 2026 plan. Ingredients and steps are not yet in the written record.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "bulgogi",
+      "name": "Mild beef bulgogi bowls",
+      "status": "Suggested",
+      "course": "Dinner",
+      "time": null,
+      "servings": "Mon–Thu dinners, week of Oct 19",
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": "Planned mild, to match how you handle spice.",
+      "source": "Dinner for the week of Oct 19, 2026. Ingredients and steps are not yet in the written record.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "chicken-egg-fried-rice",
+      "name": "Chicken and egg fried rice",
+      "status": "Suggested",
+      "course": "Dinner",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": null,
+      "source": "Friday and Saturday dinner for the week of Oct 19, 2026. Ingredients and steps are not yet in the written record.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "sweet-soy-beef",
+      "name": "Sweet soy ground beef for ramen",
+      "status": "Suggested",
+      "course": "Dinner",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [
+        "1 lb ground beef",
+        "3 cloves minced garlic",
+        "1 teaspoon grated ginger, or 1/2 teaspoon ground ginger",
+        "3 tablespoons soy sauce",
+        "2 tablespoons brown sugar",
+        "1 teaspoon sesame oil",
+        "1/4 teaspoon black pepper",
+        "Ramen, to serve (amount not yet in the written record)"
+      ],
+      "steps": [
+        {
+          "title": "Brown the beef",
+          "detail": "Heat a pan and brown 1 lb of ground beef for 6 to 8 minutes, breaking it up as it cooks. Drain the fat."
+        },
+        {
+          "title": "Add aromatics",
+          "detail": "Add 3 cloves of minced garlic and 1 teaspoon grated ginger, or 1/2 teaspoon ground. Stir for about 30 seconds, just until it smells good."
+        },
+        {
+          "title": "Make the sauce",
+          "detail": "Stir in 3 tablespoons soy sauce, 2 tablespoons brown sugar, 1 teaspoon sesame oil, and 1/4 teaspoon black pepper. Let it simmer 2 minutes. The rest of the method is not yet in the written record."
+        }
+      ],
+      "substitutions": null,
+      "storage": null,
+      "why": "A mild sweet-soy sauce: soy, brown sugar, garlic, and ginger.",
+      "source": "Sent Oct 19, 2026 as ramen night, using food already on hand that week. The written record cuts off after the 2-minute simmer.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "sweet-soy-fried-rice",
+      "name": "Sweet soy beef with egg fried rice and broccoli",
+      "status": "Suggested",
+      "course": "Dinner",
+      "time": "About 30 minutes",
+      "servings": "2 big servings",
+      "cost": null,
+      "ingredients": [
+        "1 lb ground beef",
+        "2 cups cooked jasmine rice (day-old is best)",
+        "2 eggs",
+        "1 1/2 cups frozen broccoli",
+        "Asian-style sweet soy sauce for the beef (amounts not yet in the written record)"
+      ],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": "Stays mild. Uses ground beef, egg, jasmine rice, and frozen broccoli you already had.",
+      "source": "Written up Oct 28, 2026, after a call. The saved note cuts off at the sauce line, so the sauce amounts and the method are not yet in the written record.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "crockpot-potato-soup",
+      "name": "Crock pot potato soup",
+      "status": "Suggested",
+      "course": "Dinner",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": "A sausage or ham protein boost was part of the write-up. Exact amounts are not yet in the written record.",
+      "storage": null,
+      "why": null,
+      "source": "Answered when you asked how to make potato soup in the crock pot. The full ingredient list and steps are not yet in the written record.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "pot-pie-upgrade",
+      "name": "Campbell's chicken pot pie soup, seasoning upgrade",
+      "status": "Suggested",
+      "course": "Soup",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [
+        "Campbell's chicken pot pie soup, the can you were warming up",
+        "Seasonings you had on hand that day: black pepper, Worcestershire sauce, crushed red pepper, steak seasoning, and minced onion"
+      ],
+      "steps": [],
+      "substitutions": null,
+      "storage": null,
+      "why": "You found the flavoring on the Campbell's soup bland, and asked what to add so it would taste better.",
+      "source": "Dec 3, 2026 call. Advice was given on the call. The exact amounts and steps are not in the written record, so they are not guessed here.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "broccoli-cheese-upgrade",
+      "name": "Campbell's chicken broccoli cheese with potato soup, seasoning upgrade",
+      "status": "Suggested",
+      "course": "Soup",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [
+        "Campbell's chicken broccoli cheese with potato soup",
+        "Seasonings you had on hand that day: steak seasoning, garlic powder, and minced onion"
+      ],
+      "steps": [],
+      "substitutions": "On the call you asked whether the earlier advice was onion powder or garlic powder, and whether minced onion works. You then confirmed you had steak seasoning, garlic powder, and minced onion, and asked if anything else was needed. The exact yes-and-no answers and amounts are not in the written record, so they are not guessed here.",
+      "storage": null,
+      "why": null,
+      "source": "Dec 5, 2026 call. Advice was given on the call. Exact amounts and steps are not in the written record.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "grape-salad",
+      "name": "Grape salad",
+      "status": "Suggested",
+      "course": "Sauce and sides",
+      "time": null,
+      "servings": null,
+      "cost": null,
+      "ingredients": [],
+      "steps": [],
+      "substitutions": "A Greek yogurt protein swap was part of the write-up, alongside a classic version. Exact amounts are not yet in the written record.",
+      "storage": null,
+      "why": null,
+      "source": "Answered when you asked how to make grape salad. The full ingredient list and steps are not yet in the written record.",
+      "href": null,
+      "hrefLabel": null
+    },
+    {
+      "id": "hot-honey",
+      "name": "Pizza hot honey drizzle",
+      "status": "Suggested",
+      "course": "Sauce and sides",
+      "time": "About 15 minutes, including 10 minutes off the heat",
+      "servings": null,
+      "cost": null,
+      "ingredients": [
+        "1/2 cup honey",
+        "1/2 teaspoon red pepper flakes (most recipes use 1 to 2 teaspoons; 1/2 teaspoon keeps it gentle)",
+        "1 teaspoon rice vinegar, or 1 1/2 teaspoons if you want a bit more tang, optional"
+      ],
+      "steps": [
+        {
+          "title": "Warm the honey",
+          "detail": "Put 1/2 cup honey and 1/2 teaspoon red pepper flakes in a small pot. Warm it on low for 3 to 5 minutes, until it is runny and just starting to bubble at the edges. Do not let it boil, or it can scorch and harden."
+        },
+        {
+          "title": "Steep",
+          "detail": "Take it off the heat and let it sit 10 minutes so the flavor soaks in."
+        },
+        {
+          "title": "Add vinegar if you want",
+          "detail": "Rice vinegar works, and is milder and a little sweeter than apple cider vinegar. Use 1 teaspoon, or bump it to 1 1/2 teaspoons for a bit more tang."
+        }
+      ],
+      "substitutions": "Rice vinegar can stand in for apple cider vinegar in this drizzle.",
+      "storage": null,
+      "why": "A gentle heat level, so the drizzle stays mild enough to use.",
+      "source": "Answered Oct 20, 2026, with a rice vinegar follow-up on Oct 21. The original note was cut off after the 10-minute rest, so any later finishing steps are not yet in the written record.",
+      "href": null,
+      "hrefLabel": null
+    }
+  ]
+}
