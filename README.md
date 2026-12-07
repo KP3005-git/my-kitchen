@@ -6,7 +6,7 @@ This repo is public. It is **not published** to GitHub Pages yet. Do not enable 
 
 ## Status
 
-Phase 2 includes the searchable recipe Library, recipe detail, serving scaler, cook mode, and offline access after the first load. Grocery and Add are placeholders for later phases. The Library uses the sanitized catalog in `data/recipes.json`. The interface uses herb and citrus glass with layered lemon and sage light and a reduced-transparency mode.
+Phase 3 adds the Grocery builder. Pick recipes from the Library or recipe detail, then copy a combined shopping list grouped by department. Recipe selections, serving counts, and already-have marks are saved on this device. The searchable Library, recipe detail, serving scaler, cook mode, and offline access after the first load are available. Add is a placeholder for a later phase. The Library uses the sanitized catalog in `data/recipes.json`. The interface uses herb and citrus glass with layered lemon and sage light and a reduced-transparency mode.
 
 ## Local use
 

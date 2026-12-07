@@ -5,11 +5,12 @@ from playwright.sync_api import expect, sync_playwright
 
 
 parser = argparse.ArgumentParser()
+parser.add_argument("--port", type=int, default=4173, help="Port of the local My Kitchen server")
 parser.add_argument("--chrome", help="Path to a local Chrome executable")
 parser.add_argument("--screenshots", type=Path, help="Directory for screenshots")
 args = parser.parse_args()
 
-URL = "http://127.0.0.1:4173/my-kitchen/"
+URL = f"http://127.0.0.1:{args.port}/my-kitchen/"
 
 
 def check_width(page):
@@ -46,14 +47,22 @@ with sync_playwright() as playwright:
     check_width(page)
     screenshot(page, "library")
 
-    for tab in ("Grocery", "Add"):
-        page.get_by_role("link", name=tab, exact=True).click()
-        expect(page.get_by_text("Coming in a later phase")).to_be_visible()
-        expect(page.locator(".recipe-card")).to_have_count(0)
-        check_width(page)
+    grocery_tab = page.get_by_role("link", name="Grocery", exact=True)
+    library_tab = page.get_by_role("link", name="Library", exact=True)
+    grocery_tab.click()
+    expect(page.get_by_text("Add recipes from the Library or a recipe detail", exact=False)).to_be_visible()
+    check_width(page)
 
-    page.get_by_role("link", name="Library", exact=True).click()
+    page.get_by_role("link", name="Add", exact=True).click()
+    expect(page.get_by_text("Coming in a later phase")).to_be_visible()
+    expect(page.locator(".recipe-card")).to_have_count(0)
+    check_width(page)
+
+    library_tab.click()
     search = page.get_by_role("searchbox", name="Search recipes")
+    search.fill("pinwheels")
+    page.get_by_role("button", name="Add to grocery: Chicken-and-cheddar pinwheels").click()
+    expect(page.get_by_role("button", name="Remove from grocery: Chicken-and-cheddar pinwheels")).to_be_visible()
     search.fill("hot honey")
     hot_honey = page.get_by_role("link", name="Pizza hot honey drizzle", exact=False)
     expect(hot_honey.get_by_text("Spicy", exact=True)).to_be_visible()
@@ -83,6 +92,9 @@ with sync_playwright() as playwright:
     expect(page.get_by_text("1 1/2 cup self-rising flour", exact=True)).to_be_visible()
     expect(page.get_by_text("Add 3/4 cup self-rising flour.", exact=False)).to_be_visible()
 
+    page.get_by_role("button", name="Add to grocery: 2-Ingredient Banana Donuts").click()
+    expect(page.get_by_role("button", name="Remove from grocery: 2-Ingredient Banana Donuts")).to_be_visible()
+
     page.get_by_role("link", name="Start cooking").click()
     expect(page.get_by_role("heading", name="Mash the banana")).to_be_visible()
     instruction = page.get_by_text("Mash 1 banana with a fork.")
@@ -103,12 +115,67 @@ with sync_playwright() as playwright:
         "aria-pressed", "true"
     )
 
+    grocery_tab.click()
+    expect(page.get_by_role("heading", name="Grocery", exact=True)).to_be_visible()
+    expect(page.get_by_text("10 servings", exact=True)).to_be_visible()
+    expect(page.get_by_text("1 1/2 cups self-rising flour", exact=True)).to_be_visible()
+    expect(page.get_by_text("2 bananas", exact=True)).to_be_visible()
+    assert page.locator(".recipe-section h2").all_text_contents() == [
+        "Selected recipes", "Produce", "Meat and eggs", "Dairy",
+        "Bread and dry goods", "Sauces, spices, and frozen", "Relevant staples",
+    ]
+    expect(page.locator(".recipe-section").first).to_have_css("backdrop-filter", "blur(16px) saturate(1.22)")
+    copy = page.get_by_role("button", name="Copy list")
+    expect(copy).to_be_in_viewport()
+    check_width(page)
+    screenshot(page, "grocery")
+
+    tortilla_note = page.get_by_text("Standard: regular tortillas", exact=True)
+    expect(tortilla_note).to_be_visible()
+    page.get_by_role("heading", name="Relevant staples").evaluate("el => el.scrollIntoView({block: 'start'})")
+    expect(tortilla_note).to_be_in_viewport()
+    screenshot(page, "grocery-tiers")
+
+    bananas = page.get_by_role("checkbox", name="Already have it: Bananas", exact=True)
+    banana_staple = page.locator(".staple").filter(has=bananas)
+    expect(banana_staple.locator(".tier-note")).to_have_count(0)
+    expect(bananas).not_to_be_checked()
+    bananas.check()
+    expect(bananas).to_be_checked()
+
+    # Test both Clipboard API success and the fallback without relying on OS clipboard permissions.
+    page.evaluate("""Object.defineProperty(navigator, 'clipboard', { configurable: true,
+        value: { writeText: async text => { window.copiedGrocery = text; } } })""")
+    copy.click()
+    expect(page.get_by_text("List copied.", exact=True)).to_be_visible()
+    assert "Bananas (already have it)" in page.evaluate("window.copiedGrocery")
+    page.evaluate("() => { navigator.clipboard.writeText = async () => { throw new Error('Unavailable'); }; }")
+    copy.click()
+    text = page.get_by_role("textbox", name="Grocery list text")
+    expect(text).to_be_focused()
+    expect(text).to_have_value(page.evaluate("window.copiedGrocery"))
+    expect(page.get_by_text("List copied.", exact=True)).not_to_be_visible()
+    check_width(page)
+
     page.wait_for_function("navigator.serviceWorker.controller !== null")
     context.set_offline(True)
+    page.reload()
+    expect(bananas).to_be_checked()
+    expect(page.get_by_text("1 1/2 cups self-rising flour", exact=True)).to_be_visible()
+    page.get_by_role("link", name="2-Ingredient Banana Donuts", exact=True).click()
+    expect(page.get_by_text("1 1/2 cup self-rising flour", exact=True)).to_be_visible()
+    page.get_by_role("button", name="Increase servings").click()
+    grocery_tab.click()
+    expect(page.get_by_text("11 servings", exact=True)).to_be_visible()
+    page.get_by_role("button", name="Remove Chicken-and-cheddar pinwheels").click()
+    expect(tortilla_note).not_to_be_visible()
+    page.get_by_role("button", name="Clear recipes").click()
+    expect(page.get_by_text("Add recipes from the Library or a recipe detail", exact=False)).to_be_visible()
+    library_tab.click()
     page.reload()
     expect(page.locator(".recipe-card")).to_have_count(41)
     expect(donuts).to_be_in_viewport()
     check_width(page)
     browser.close()
 
-print("390px phone check passed, including offline reload.")
+print("390px phone check passed, including Grocery, copy fallback, and offline reloads.")
