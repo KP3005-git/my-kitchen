@@ -3,53 +3,15 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { EXPECTED_COUNTS, compareCounts, countRecipes } from '../scripts/parse.mjs';
+import { assertCatalogRecipes } from '../src/catalog.js';
 import { findBlockedIn } from '../scripts/privacy.mjs';
 
 const recipesPath = join(fileURLToPath(new URL('../data/recipes.json', import.meta.url)));
 
-const REQUIRED = [
-  'id',
-  'name',
-  'status',
-  'course',
-  'time',
-  'servings',
-  'cost',
-  'ingredients',
-  'steps',
-  'substitutions',
-  'storage',
-  'why',
-  'source',
-  'href',
-  'hrefLabel',
-];
-
 describe('committed recipes catalog', () => {
-  it('matches the Dec 6 Page counts and stays public-safe', async () => {
+  it('has a valid recipe structure and stays public-safe', async () => {
     const catalog = JSON.parse(await readFile(recipesPath, 'utf8'));
-    const counts = countRecipes(catalog.recipes);
-    assert.deepEqual(compareCounts(counts), []);
-    assert.equal(catalog.recipes.length, EXPECTED_COUNTS.total);
-    assert.equal(counts.courses.Breakfast, 18);
-    assert.equal(counts.courses.Dinner, 13);
-    assert.equal(counts.courses.Lunch, 6);
-    assert.equal(counts.courses.Soup, 2);
-    assert.equal(counts.courses['Sauce and sides'], 2);
-    assert.equal(counts.statuses.Suggested, 40);
-    assert.equal(counts.statuses['Tried and liked'], 1);
-
-    const ids = catalog.recipes.map((recipe) => recipe.id);
-    assert.equal(new Set(ids).size, ids.length);
-
-    for (const recipe of catalog.recipes) {
-      for (const field of REQUIRED) {
-        assert.ok(field in recipe, `${recipe.id} missing ${field}`);
-      }
-      assert.ok(Array.isArray(recipe.ingredients), `${recipe.id} ingredients`);
-      assert.ok(Array.isArray(recipe.steps), `${recipe.id} steps`);
-    }
+    assertCatalogRecipes(catalog.recipes);
 
     const donuts = catalog.recipes.find((recipe) => recipe.id === 'banana-donuts');
     assert.equal(donuts.name, '2-Ingredient Banana Donuts');

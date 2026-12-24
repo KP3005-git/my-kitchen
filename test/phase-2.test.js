@@ -10,8 +10,9 @@ const { recipes, dislikes } = JSON.parse(await readFile(new URL('../data/recipes
 const byId = (id) => recipes.find((recipe) => recipe.id === id);
 
 test('the Library searches the catalog and combines course and status filters', () => {
-  assert.equal(filterRecipes(recipes).length, 41);
-  assert.equal(filterRecipes(recipes, { course: 'Breakfast' }).length, 18);
+  assert.deepEqual(filterRecipes(recipes), recipes);
+  assert.deepEqual(filterRecipes(recipes, { course: 'Breakfast' }),
+    recipes.filter(({ course }) => course === 'Breakfast'));
   assert.deepEqual(filterRecipes(recipes, { status: 'Tried and liked' }).map(({ id }) => id), ['oats-base']);
   assert.deepEqual(filterRecipes(recipes, { query: ' BANANA ' }).map(({ id }) => id),
     ['banana-donuts', 'oats-base', 'oats-banana-bread', 'yogurt-banana-eggs']);

@@ -1,0 +1,35 @@
+recipe_id,order,title,detail
+banana-donuts,1,Mash the banana,Mash 1 banana with a fork.
+banana-donuts,2,Add the flour,"Add 3/4 cup self-rising flour. Whisk, then knead by hand into a dough."
+banana-donuts,3,Shape,Roll the dough into balls. The video made about 5.
+banana-donuts,4,Air fry,Air fry at 350°F for 10 minutes.
+banana-donuts,5,Optional finish,"Toss in a little melted butter and cinnamon sugar. This is an optional finish, not one of the 2 ingredients."
+brown-sugar-coffee,1,Stir it in hot,Start with about 1 teaspoon of brown sugar and stir it in while the coffee is hot so it dissolves. Taste and add a little more if you want it sweeter.
+oats-pineapple,1,Mix the base,"Mix the oats, yogurt, milk, and vanilla in a jar."
+oats-pineapple,2,Add pineapple,"Stir in the pineapple straight from frozen. Cover and refrigerate overnight, at least 6 hours."
+oats-pineapple,3,Finish in the morning,"Stir in the morning. Add a splash of milk if it is too thick, and honey if needed."
+boxed-waffles,1,If you have butter,"Use 2 tablespoons melted butter instead of the 2 tablespoons oil on the box. Let it cool slightly, then mix it with 2 cups mix, 1 cup cool water, and 1 egg."
+boxed-waffles,2,If you use milk instead of water,"Milk or almond milk can replace the water, but neither replaces the oil. You can make them with 2 cups mix, 1 cup milk, and 1 egg, skipping the oil. They will be less crisp and may stick more."
+boxed-waffles,3,Rest and cook,"Rest the batter for 2 minutes, fully preheat the waffle iron, and lightly butter the iron, or use cooking spray if you have it."
+pinwheels,1,Mix the filling,"Mix the chicken, mayo, and mustard."
+pinwheels,2,Fill and roll,"Spread over the tortilla, leaving a 1-inch border, add the cheese, and roll tightly."
+pinwheels,3,Chill or pack whole,"Refrigerate for 30 minutes, then slice into pinwheels, or leave the wrap whole until lunchtime so it does not dry out."
+japanese-chicken-curry,1,Brown the chicken,Heat the oil in a large pot over medium-high heat. Brown the chicken for about 5 minutes.
+japanese-chicken-curry,2,Simmer,Add the vegetables and the package-directed water. Simmer. The rest of the steps are not yet in the written record.
+sweet-soy-beef,1,Brown the beef,"Heat a pan and brown 1 lb of ground beef for 6 to 8 minutes, breaking it up as it cooks. Drain the fat."
+sweet-soy-beef,2,Add aromatics,"Add 3 cloves of minced garlic and 1 teaspoon grated ginger, or 1/2 teaspoon ground. Stir for about 30 seconds, just until it smells good."
+sweet-soy-beef,3,Make the sauce,"Stir in 3 tablespoons soy sauce, 2 tablespoons brown sugar, 1 teaspoon sesame oil, and 1/4 teaspoon black pepper. Let it simmer 2 minutes. The rest of the method is not yet in the written record."
+hot-honey,1,Warm the honey,"Put 1/2 cup honey and 1/2 teaspoon red pepper flakes in a small pot. Warm it on low for 3 to 5 minutes, until it is runny and just starting to bubble at the edges. Do not let it boil, or it can scorch and harden."
+hot-honey,2,Steep,Take it off the heat and let it sit 10 minutes so the flavor soaks in.
+hot-honey,3,Add vinegar if you want,"Rice vinegar works, and is milder and a little sweeter than apple cider vinegar. Use 1 teaspoon, or bump it to 1 1/2 teaspoons for a bit more tang."
+dragon-fruit-smoothie,1,Liquid first,Pour the milk or coconut water into the blender first so the blades don't catch.
+dragon-fruit-smoothie,2,Add the rest,"Add the frozen dragon fruit, banana, frozen fruit, Greek yogurt, and protein powder if using."
+dragon-fruit-smoothie,3,Blend,Blend until smooth. Add a splash more liquid if it is too thick.
+basic-milkshake,1,Soften,Let the ice cream sit out for 5 minutes to soften slightly.
+basic-milkshake,2,Load the blender,Put the milk in first and the ice cream on top.
+basic-milkshake,3,Blend,"Blend on low, then medium, for just 20 to 30 seconds until smooth. Don't over-blend, or it will melt and get thin."
+basic-milkshake,4,Chunks at the end,"If you want cookie chunks, pulse them in at the very end for 2 to 3 seconds."
+biscoff-milkshake,1,Soften the cookie butter,Microwave the cookie butter for 10 to 15 seconds so it blends smoothly instead of sticking to the blades.
+biscoff-milkshake,2,Load the blender,"Add the milk first, then the softened ice cream, cookie butter, 2 to 3 cookies, and the pinch of salt."
+biscoff-milkshake,3,Blend,Blend 20 to 30 seconds until thick and smooth.
+biscoff-milkshake,4,Top,"Pulse in the last cookie for 2 seconds if you want chunks, or crumble it on top."
