@@ -11,9 +11,9 @@ Persistent project context for My Kitchen, maintained by agents under the rules 
 
 ## Wiki pages
 
+- [Cookbook sources](cookbook-sources.md) — Maria’s live sheet, device cache, bundled fallback, and recipe validation.
 - [log.md](log.md) — append-only chronological log of wiki changes.
 
-_No topic pages yet. Add `wiki/<topic>.md` pages as the project grows, and list each one here with a one-line summary._
 
 ## Key repo docs
 

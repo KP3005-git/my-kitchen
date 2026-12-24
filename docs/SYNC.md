@@ -1,34 +1,31 @@
-# Sync
+# Cookbook sync
 
-Maria's cookbook Page is the source of truth. It lives in her store and must not be committed here. Forge/Codex sync a snapshot into the public catalog.
+Maria edits [My Kitchen Cookbook](https://docs.google.com/spreadsheets/d/18_kyko2rNOU5N5NB3B_6evgeubu5sYWvdAzIuPYk4vo/edit), the live source for the Library's cookbook recipes.
 
-Page: [Kaelen's Cookbook](https://cursor.com/canvas/store-034aae02-b207-48f2-ade5-31c86b612f3a/6ae076a1-6301-4b9d-a785-2c67eb58ff94)
+## Live recipe loading
 
-## Flow
+1. The app opens with the last validated sheet copy on the device, or the bundled `data/recipes.json` if there is no usable cached copy.
+2. In the background, it requests CSV exports for Recipes, Ingredients, and Steps. The Recipes tab sets the library order. The other tabs join on `recipe_id` and sort by numeric `order`.
+3. A usable refresh replaces the catalog recipes and is saved on the device. The app retains its fallback if the export fails or cannot be used. The service worker keeps the bundled app and catalog available offline after an initial load.
 
-1. Maria updates the Page when recipes, likes and dislikes, or grocery notes change.
-2. When those change, a snapshot of the Page source is copied to `/workspace/my-kitchen-notes/` and Forge is pinged.
-3. Forge/Codex runs `KITCHEN_SNAPSHOT=/workspace/my-kitchen-notes/page-source.txt npm run sync`.
-4. The script writes `data/recipes.json`, prints counts, and fails if blocked patterns appear or the recipe counts do not match the expected totals.
-5. The catalog update goes up as a PR. 390px screenshots are required once there is a UI; data-only Phase 1 PRs say so.
+The public app needs the sheet shared as **Anyone with the link, Viewer**. The sheet is still private and its CSV export returns HTTP 401. The [phone screenshots](screenshots/) use the exported [CSV fixtures](../test/fixtures/) to exercise the live path and a mocked 401 to show the bundled fallback.
 
-Never parse the live store straight into a commit. The snapshot is the input. The raw snapshot stays on the box.
+The bundled catalog supplies likes, dislikes, kitchen notes, and grocery data in every case. Recipes saved through Add are merged after the catalog with the existing ID and name matching behavior.
 
-## Included in the public catalog
+## Validation and privacy
 
-- Recipe id, name, status, course, time, servings, cost, ingredients, steps, substitutions, storage, why, and source text
-- Source links (`href` and `hrefLabel`) when Maria provided them
-- A `protein` field only if it appears as its own field on the Page (mentions inside other fields are left in place)
-- Likes and dislikes
-- Kitchen notes (shop, food budget, equipment, meal-prep rhythm)
-- Grocery staples grouped by department, plus week-level grocery estimates
+Blank optional recipe fields and step details become `null`. Missing ingredient or step lists stay empty. Recipe rows need an ID, name, supported course, and supported status. The first valid row for each ID wins. The app uses the [shared privacy sanitizer](../scripts/privacy.mjs) before rendering or storing sheet recipes. Source links must be public HTTP(S) URLs that pass the blocked-pattern checks.
 
-`UNKNOWN` and the string "Not yet known" are stored as `null`. Empty ingredient and step lists stay empty; they are not invented.
+Keep private content out of the shareable sheet. The sanitizer governs what the app displays and caches. Link sharing exposes the sheet itself.
 
-## Excluded
+The build requires a nonempty recipe catalog with valid structure and unique IDs. It checks the entire bundled catalog for blocked content and accepts any recipe count that meets those requirements.
 
-- The raw snapshot and store files
-- Internal store paths (`/cursor/stores/`, `/home/box/`, `/agent-data/`)
-- Staff or agent process notes (agent ids, SendToAgent, question cards, staff reports, usage-pool notes)
+## Bundled snapshot
 
-Kaelen and Maria confirmed the recipes, likes and dislikes, and grocery notes on the Page may be public.
+The existing [cookbook Page](https://cursor.com/canvas/store-034aae02-b207-48f2-ade5-31c86b612f3a/6ae076a1-6301-4b9d-a785-2c67eb58ff94) snapshot process produces the bundled catalog and its non-recipe data.
+
+1. Copy a private Page snapshot to `/workspace/my-kitchen-notes/`.
+2. Run `KITCHEN_SNAPSHOT=/workspace/my-kitchen-notes/page-source.txt npm run sync`. The legacy sync command reports differences from the Dec 6 snapshot counts and exits nonzero when they differ.
+3. Review the generated catalog diff, run the tests and build, and include the repo's required evidence in the catalog update PR.
+
+Keep raw snapshots and store files outside the repo. The public catalog excludes internal store paths and staff or agent process notes. Kaelen and Maria confirmed that cookbook recipes, likes and dislikes, and grocery notes may be public.

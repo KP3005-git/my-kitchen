@@ -32,11 +32,15 @@ The home-screen name is **Kitchen**.
 
 Open **Add**, enter the recipe, and save it. Enter one ingredient or one complete step per line. The recipe appears in the Library with **Added on this device** and is saved in the current browser’s local storage.
 
-Under **Export for Maria**, open the saved recipe or use the controls shown in Add right after saving. Choose **Copy text** for a readable message or **Copy JSON** for a catalog card. You can also download either format. If clipboard access is unavailable, select and copy the text the app shows. Send the copy to Maria so she can add it to her Page.
+Under **Export for Maria**, open the saved recipe or use the controls shown in Add right after saving. Choose **Copy text** for a readable message or **Copy JSON** for a catalog card. You can also download either format. If clipboard access is unavailable, select and copy the text the app shows. Send the copy to Maria so she can add it to the cookbook sheet.
 
-## Sync Maria’s Page
+## Cookbook source
 
-Copy a snapshot of Maria’s cookbook Page to the private notes directory on the box and rebuild the catalog locally.
+Maria edits [My Kitchen Cookbook](https://docs.google.com/spreadsheets/d/18_kyko2rNOU5N5NB3B_6evgeubu5sYWvdAzIuPYk4vo/edit), the live recipe source. The app uses the live sheet when it is available, then the last validated sheet copy on this device, then the bundled `data/recipes.json`. Likes, dislikes, kitchen notes, and grocery data come from the bundled catalog. Device recipes stay in the Library.
+
+The public app needs the sheet shared as **Anyone with the link, Viewer**. The sheet is still private, so the app currently uses its fallback data.
+
+To refresh the bundled snapshot, copy a snapshot of Maria’s cookbook Page to the private notes directory on the box and rebuild the catalog locally. See [sync and validation details](docs/SYNC.md).
 
 ```sh
 KITCHEN_SNAPSHOT=/workspace/my-kitchen-notes/page-source.txt npm run sync

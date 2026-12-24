@@ -1,28 +1,10 @@
-import { findBlocked, sanitizeText } from '../scripts/privacy.mjs';
+import { findBlocked } from '../scripts/privacy.mjs';
+import { clean, safeLink } from './recipe-text.js';
 import { courses, localStatus } from './library.js';
 
 export const localKey = 'my-kitchen:local-recipes';
 
 const optionalText = ['time', 'servings', 'substitutions', 'storage', 'why', 'source', 'hrefLabel'];
-
-function clean(value) {
-  if (typeof value !== 'string') return null;
-  const text = sanitizeText(value);
-  return text && !findBlocked(text).length ? text : null;
-}
-
-function safeLink(value) {
-  if (typeof value !== 'string' || !value.trim()) return null;
-  try {
-    const url = new URL(value.trim());
-    const decoded = decodeURIComponent(url.href);
-    if (['http:', 'https:'].includes(url.protocol) &&
-        !findBlocked(decoded).length && !findBlocked(url.href).length) return url.href;
-  } catch {
-    // Missing and invalid links are represented as unknown.
-  }
-  return null;
-}
 
 function lines(value) {
   return typeof value === 'string' ? value.split(/\r?\n/) : Array.isArray(value) ? value : [];

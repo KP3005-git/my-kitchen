@@ -1,3 +1,4 @@
+import { loadCookbookRecipes } from './cookbook-sheet.js';
 import { deleteLocalRecipe, exportLocalRecipe, loadLocalRecipes, localKey, saveLocalRecipe } from './local-recipes.js';
 import { setupInstallHint, setupWorkerUpdates } from './pwa.js';
 import { courses, filterRecipes, mergeRecipes, matchingRecipe, statuses } from './library.js';
@@ -22,6 +23,7 @@ let localRecipes = [];
 let localIds = new Set();
 let localReadError = false;
 let lastSavedId;
+let refreshLibrary;
 
 function refreshRecipes() {
   try {
@@ -134,6 +136,7 @@ function library() {
     return group;
   }
 
+  refreshLibrary = update;
   update();
   return [
     element('h1', {}, 'Recipe library'),
@@ -505,6 +508,7 @@ function cook(recipe) {
 }
 
 function render({ focus = false, saved = false } = {}) {
+  refreshLibrary = undefined;
   const route = location.hash || '#/';
   const path = route.match(/^#\/recipe\/([^/]+)(\/cook)?$/);
   const recipe = path && catalog.recipes.find(({ id }) => encodeURIComponent(id) === path[1]);
@@ -564,9 +568,19 @@ try {
   const response = await fetch(new URL('../data/recipes.json', import.meta.url));
   if (!response.ok) throw new Error('Recipe catalog unavailable');
   catalog = await response.json();
-  catalogRecipes = catalog.recipes;
-  refreshRecipes();
-  render({ focus: location.hash.startsWith('#/add') || location.hash.startsWith('#/recipe/local-') });
+  const refresh = loadCookbookRecipes(catalog.recipes, deviceStore, (recipes) => {
+    const initial = !catalogRecipes;
+    catalogRecipes = recipes;
+    refreshRecipes();
+    if (initial) {
+      render({ focus: location.hash.startsWith('#/add') || location.hash.startsWith('#/recipe/local-') });
+    } else if (refreshLibrary) {
+      refreshLibrary();
+    } else if (!screen.querySelector('form, .detail-heading, .cook-panel')) {
+      render();
+    }
+  });
+  refresh.catch(console.error);
   window.addEventListener('storage', (event) => {
     if (event.key !== null && event.key !== localKey) return;
     refreshRecipes();
