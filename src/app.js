@@ -1,7 +1,8 @@
 import { loadCookbookRecipes } from './cookbook-sheet.js';
 import { deleteLocalRecipe, exportLocalRecipe, loadLocalRecipes, localKey, saveLocalRecipe } from './local-recipes.js';
 import { setupInstallHint, setupWorkerUpdates } from './pwa.js';
-import { courses, filterRecipes, mergeRecipes, matchingRecipe, statuses } from './library.js';
+import { loadBrowsing, recipesById, recordOpened, toggleFavorite } from './browsing.js';
+import { categoryCounts, courses, filterRecipes, groupOvernightOats, mergeRecipes, matchingRecipe, statuses } from './library.js';
 import { dislikeFlags } from './flags.js';
 import { listed } from './recipe.js';
 import { baseServings, scaleIngredient } from './scale.js';
@@ -16,6 +17,8 @@ const deviceStore = {
   setItem: (key, value) => localStorage.setItem(key, value),
 };
 const groceryState = loadGrocery(deviceStore);
+const browsing = loadBrowsing(deviceStore);
+let favoritesOnly = false;
 let storageMessage = '';
 let catalog;
 let catalogRecipes;
@@ -90,62 +93,167 @@ function groceryToggle(recipe, detail = false) {
   return toggle;
 }
 
-function card(recipe) {
-  return element('li', { class: 'card' }, element('a', { class: 'recipe-card', href: recipePath(recipe) },
+function favoriteToggle(recipe) {
+  const toggle = button('', () => {
+    const { favorites, saved } = toggleFavorite(deviceStore, browsing.favorites, recipe.id);
+    browsing.favorites = favorites;
+    screen.querySelector('.favorite-message').textContent = saved ? '' : 'Favorites are only available for this session.';
+    if (refreshLibrary) {
+      const list = toggle.closest('.recipe-list');
+      const index = [...list.querySelectorAll('.heart')].indexOf(toggle);
+      refreshLibrary();
+      const hearts = list.querySelectorAll('.heart');
+      (hearts[index] ?? hearts[index - 1] ?? screen.querySelector('h1')).focus({ preventScroll: true });
+    } else {
+      update();
+    }
+  }, { class: 'heart' });
+
+  function update() {
+    const selected = browsing.favorites.includes(recipe.id);
+    toggle.textContent = selected ? '♥' : '♡';
+    toggle.setAttribute('aria-pressed', String(selected));
+    toggle.setAttribute('aria-label', `${selected ? 'Remove from' : 'Add to'} favorites: ${recipe.name}`);
+  }
+
+  update();
+  return toggle;
+}
+
+function card(recipe, compact = false) {
+  const link = element('a', { class: 'recipe-card', href: recipePath(recipe) },
     element('span', { class: 'course' }, recipe.course),
-    element('span', { class: 'card-title' }, recipe.name),
-    element('span', { class: 'card-meta' },
+    element('span', { class: 'card-title' }, recipe.name));
+  if (!compact) {
+    link.append(element('span', { class: 'card-meta' },
       element('span', {}, listed(recipe.time, 'Time')),
       element('span', { class: recipe.status === 'Tried and liked' ? 'liked' : 'status' }, recipe.status),
-    ),
-    flags(recipe),
-  ), groceryToggle(recipe));
+    ), ...flags(recipe));
+  }
+  const item = element('li', { class: 'card' }, link, favoriteToggle(recipe));
+  if (!compact) item.append(groceryToggle(recipe));
+  return item;
+}
+
+function displayRecipes(list, recipes, compact = false) {
+  const expanded = list.querySelector('details[open]');
+  const cards = [];
+  for (const entry of groupOvernightOats(recipes, filters.query)) {
+    if (!entry.flavors) {
+      cards.push(card(entry, compact));
+      continue;
+    }
+    const flavors = entry.flavors;
+    const group = element('details', {},
+      element('summary', { class: 'recipe-card' },
+        element('span', { class: 'card-title' }, 'Overnight Oats'),
+        element('span', { class: 'card-meta' }, flavors.length === 1 ? '1 flavor' : `${flavors.length} flavors`)),
+      element('ul', { class: 'cards' }, flavors.map((recipe) => card(recipe, compact))));
+    group.open = Boolean(expanded);
+    cards.push(element('li', { class: 'oats' }, group));
+  }
+  list.replaceChildren(...cards);
+}
+
+const courseIcons = {
+  Breakfast: 'M14 4C8 4 8 10 5 13S1 22 6 25s9 0 14 1 10-3 9-9-5-5-7-9Q19 3 14 4Z M21 16a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
+  Drinks: 'M6 10h20l-3 19H9Z M7 15q4-2 9 0t9 0 M17 13l4-9 6-2 M12 20h1m5 4h1',
+  Lunch: 'M3 14C3 1 29 1 29 14Z M2 18q2-2 5 0t5 0 5 0 5 0 7 0 M4 22h10l4 3 4-3h6q0 6-5 6H9q-5 0-5-6Z M11 10l1-1m5 1 1-1m4 2h.5',
+  Dinner: 'M4 22a12 12 0 0 1 24 0Z M2 26h28 M16 10V7m-2-1a2 2 0 1 1 4 0 2 2 0 1 1-4 0 M9 18q1-3 4-4',
+  Soup: 'M2 15h28q-2 12-14 12T2 15Z M11 28h10 M10 11c-4-4 3-4 0-8m7 8c-4-4 3-4 0-8m7 8c-4-4 3-4 0-8',
+  'Sauce and sides': 'M2 10q6 3 20 0 3 13-10 14Q8 14 2 10Z M23 13c8-9 10 4-2 6 M12 24l-3 3h11l-3-3 M10 7C8 5 12 2 12 2s4 5 0 6',
+};
+
+function courseIcon(course) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('viewBox', '0 0 32 32');
+  const path = document.createElementNS(svg.namespaceURI, 'path');
+  path.setAttribute('d', courseIcons[course]);
+  svg.append(path);
+  return svg;
 }
 
 function library() {
   const search = element('input', {
-    type: 'search', id: 'search', placeholder: 'Name, ingredient, or source', autocomplete: 'off',
+    type: 'search', id: 'search', placeholder: 'Search recipes', autocomplete: 'off',
   });
   search.value = filters.query;
+  const status = element('select', { id: 'status' }, statuses.map((value) => element('option', {}, value)));
+  status.value = filters.status;
+  const heading = element('h1', { tabindex: '-1' });
+  const shortcut = button('Favorites', () => choose('All', true));
+  const back = button('← All categories', () => choose('All'));
+  const categories = element('div', { class: 'categories' });
+  const favoriteList = element('ul', { class: 'recipe-list cards shelf' });
+  const recentList = element('ul', { class: 'recipe-list cards shelf' });
+  const favoriteRow = element('section', {}, element('h2', {}, 'Favorites'), favoriteList);
+  const recentRow = element('section', {}, element('h2', {}, 'Recently opened'), recentList);
   const count = element('p', { class: 'result-count', role: 'status' });
-  const results = element('ul', { class: 'cards' });
-  const empty = element('p', { class: 'panel' }, 'No recipes match your search and filters.');
+  const results = element('ul', { class: 'recipe-list cards', id: 'results' });
+  const empty = element('p', { class: 'panel' });
+
+  function choose(course, favorites = false) {
+    if (favorites || favoritesOnly) {
+      filters.query = search.value = '';
+      filters.status = status.value = 'All';
+    }
+    favoritesOnly = favorites;
+    filters.course = course;
+    update();
+    window.scrollTo(0, 0);
+    heading.focus({ preventScroll: true });
+  }
 
   function update() {
-    const matches = filterRecipes(catalog.recipes, filters);
-    count.textContent = `${matches.length} of ${catalog.recipes.length} recipes`;
-    results.replaceChildren(...matches.map(card));
+    const home = filters.course === 'All' && !favoritesOnly;
+    heading.textContent = favoritesOnly ? 'Favorites' : home ? 'Recipe library' : filters.course;
+    back.hidden = home;
+    shortcut.hidden = favoritesOnly;
+    categories.hidden = !home || Boolean(filters.query.trim());
+    categories.replaceChildren();
+    const favorites = recipesById(catalog.recipes, browsing.favorites);
+    for (const [course, total] of categoryCounts(catalog.recipes)) {
+      categories.append(button([
+        courseIcon(course),
+        element('span', { class: 'card-title' }, course),
+        element('span', { class: 'card-meta' }, total === 1 ? '1 recipe' : `${total} recipes`),
+      ], () => choose(course), {
+        class: 'category', 'aria-controls': 'results', 'aria-pressed': String(filters.course === course),
+      }));
+    }
+    const recent = recipesById(catalog.recipes, browsing.recents);
+    favoriteRow.hidden = categories.hidden || !favorites.length;
+    recentRow.hidden = categories.hidden || !recent.length;
+    displayRecipes(favoriteList, favoriteRow.hidden ? [] : favorites, true);
+    displayRecipes(recentList, recentRow.hidden ? [] : recent, true);
+
+    const source = favoritesOnly ? favorites : catalog.recipes;
+    const matches = filterRecipes(source, filters);
+    count.textContent = `${matches.length} of ${source.length} recipes`;
+    displayRecipes(results, matches);
     empty.hidden = matches.length > 0;
+    empty.textContent = favoritesOnly && !favorites.length ? 'Tap a heart to save a favorite.' :
+      'No recipes match your search and filters.';
   }
 
   search.addEventListener('input', () => {
     filters.query = search.value;
     update();
   });
-
-  function filterGroup(key, label, options) {
-    const group = element('fieldset', {}, element('legend', {}, label));
-    for (const option of options) {
-      group.append(button(option, (event) => {
-        filters[key] = option;
-        group.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
-        event.currentTarget.setAttribute('aria-pressed', 'true');
-        update();
-      }, { class: 'chip', 'aria-pressed': String(filters[key] === option) }));
-    }
-    return group;
-  }
+  status.addEventListener('change', () => {
+    filters.status = status.value;
+    update();
+  });
 
   refreshLibrary = update;
   update();
   return [
-    element('h1', {}, 'Recipe library'),
+    element('div', { class: 'library-heading' }, heading, shortcut), back,
     element('div', { class: 'filter-panel panel' },
-      element('label', { for: 'search' }, 'Search recipes'), search,
-      filterGroup('course', 'Course', courses),
-      filterGroup('status', 'Status', statuses),
-    ),
-    count, empty, results,
+      element('label', { for: 'search' }, 'Search recipes', search),
+      element('label', { for: 'status' }, 'Status', status)),
+    categories, favoriteRow, recentRow, count, empty, results,
   ];
 }
 
@@ -154,12 +262,13 @@ function section(title, ...content) {
 }
 
 function detail(recipe) {
+  browsing.recents = recordOpened(deviceStore, browsing.recents, recipe.id);
   const base = baseServings(recipe.servings);
   const ingredients = listed(recipe.ingredients, 'Ingredients');
   const method = listed(recipe.steps, 'Method');
   const servings = base ? recipe.servings : 'Servings not listed';
   const heading = element('div', { class: 'panel detail-heading' },
-    element('div', { class: 'labels' }, element('span', { class: 'course' }, recipe.course),
+    element('div', { class: 'labels' }, favoriteToggle(recipe), element('span', { class: 'course' }, recipe.course),
       element('span', { class: recipe.status === 'Tried and liked' ? 'liked' : 'status' }, recipe.status)),
     element('h1', {}, recipe.name),
     element('dl', { class: 'facts' }, [
@@ -507,6 +616,13 @@ function cook(recipe) {
   ];
 }
 
+function resetLibrary() {
+  favoritesOnly = false;
+  filters.course = 'All';
+  filters.query = '';
+  filters.status = 'All';
+}
+
 function render({ focus = false, saved = false } = {}) {
   refreshLibrary = undefined;
   const route = location.hash || '#/';
@@ -522,6 +638,7 @@ function render({ focus = false, saved = false } = {}) {
   const editPath = route.match(/^#\/add\/([^/]+)$/);
   const editing = editPath && localRecipes.find(({ id }) => encodeURIComponent(id) === editPath[1]);
   const currentTab = editPath ? '#/add' : ['#/grocery', '#/add'].includes(route) ? route : '#/';
+  if (currentTab !== '#/' && favoritesOnly) resetLibrary();
   for (const tab of tabs) {
     if (tab.getAttribute('href') === currentTab) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');
@@ -540,6 +657,7 @@ function render({ focus = false, saved = false } = {}) {
   } else {
     screen.replaceChildren(...library());
   }
+  screen.append(element('p', { class: 'favorite-message', role: 'status' }));
   screen.append(element('p', { class: 'storage-message', role: 'status' }, storageMessage));
   if (focus) {
     window.scrollTo(0, 0);
@@ -559,6 +677,17 @@ window.addEventListener('pageshow', (event) => {
 });
 
 setupInstallHint();
+document.querySelector('.tabs a[href="#/"]').addEventListener('click', (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  // Keep course filters across tabs, but let a Library reselect go home.
+  if (!event.currentTarget.hasAttribute('aria-current')) return;
+  resetLibrary();
+  if (location.hash === '#/') {
+    event.preventDefault();
+    render({ focus: true });
+  }
+});
+
 document.querySelector('.skip-link').addEventListener('click', (event) => {
   event.preventDefault();
   screen.focus();

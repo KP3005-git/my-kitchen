@@ -102,3 +102,13 @@ test('install hint respects standalone, dismissal, iOS and Android availability'
   assert.equal(shouldShowInstallHint({ canInstall: true }), true);
   assert.equal(shouldShowInstallHint({ isiOS: false, canInstall: false }), false);
 });
+
+
+test('device courses include Drinks and Sauce and sides and reject unknown values', () => {
+  const store = fakeStore();
+  for (const course of ['Drinks', 'Sauce and sides']) {
+    saveLocalRecipe(store, { ...breakfast, name: course, course });
+  }
+  assert.deepEqual(loadLocalRecipes(store).map(({ course }) => course).sort(), ['Drinks', 'Sauce and sides']);
+  assert.ok(validateLocalRecipe({ ...breakfast, course: 'drinks' }).errors.course);
+});

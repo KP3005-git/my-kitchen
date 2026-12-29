@@ -175,3 +175,19 @@ test('build validation accepts both catalog sizes and rejects empty, duplicate o
   assert.throws(() => assertCatalogRecipes([{ ...live[0], ingredients: null }]), /invalid recipe structure/);
   assert.throws(() => assertCatalogRecipes([{ ...live[0], steps: [{ title: 'Mix' }] }]), /invalid recipe structure/);
 });
+
+test('catalog and sheet accept Drinks and Sauce and sides with exact trimmed sheet courses', () => {
+  const recipes = buildSheetRecipes({
+    ...fixtures,
+    recipes: [
+      recipesHeader,
+      recipeRow('tea', 'Tea', 'Suggested', ' Drinks '),
+      recipeRow('sauce', 'Sauce', 'Suggested', 'Sauce and sides'),
+      recipeRow('invalid', 'Invalid', 'Suggested', 'drinks'),
+      recipeRow('unknown', 'Unknown', 'Suggested', 'Dessert'),
+    ].join('\n'),
+  });
+  assert.deepEqual(recipes.map(({ course }) => course), ['Drinks', 'Sauce and sides']);
+  assert.doesNotThrow(() => assertCatalogRecipes(recipes));
+  assert.throws(() => assertCatalogRecipes([{ ...bundled[0], course: 'Dessert' }]));
+});
