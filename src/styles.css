@@ -14,7 +14,7 @@
   --control-glass: rgb(255 249 231 / .7);
   --inset-surface: rgb(255 254 245 / .66);
   --glass-rim: rgb(255 254 245 / .9);
-  --glass-blur: blur(12px) saturate(1.24);
+  --glass-blur: blur(16px) saturate(1.22);
   --glass-shadow: inset 0 1px 0 #fffd, inset 0 -1px 1px #8c42171a,
     0 6px 16px #60260624, 0 2px 4px #6026061a;
   --tomato-glass: linear-gradient(165deg, rgb(177 55 31 / .96), rgb(139 36 16 / .95));
