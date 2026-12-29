@@ -1,7 +1,30 @@
-export const courses = ['All', 'Breakfast', 'Lunch', 'Dinner', 'Soup', 'Sauce and sides'];
+export const courses = ['All', 'Breakfast', 'Drinks', 'Lunch', 'Dinner', 'Soup', 'Sauce and sides'];
 export const localStatus = 'Added on this device';
 
 export const statuses = ['All', 'Tried and liked', 'Suggested', localStatus];
+
+export function categoryCounts(recipes) {
+  const counts = new Map(courses.slice(1).map((course) => [course, 0]));
+  for (const { course } of recipes) {
+    if (counts.has(course)) counts.set(course, counts.get(course) + 1);
+  }
+  return counts;
+}
+
+export function groupOvernightOats(recipes, query = '') {
+  if (query.trim()) return recipes;
+  const entries = [];
+  const flavors = [];
+  for (const recipe of recipes) {
+    if (/overnight oats/i.test(recipe.name)) {
+      if (!flavors.length) entries.push({ flavors });
+      flavors.push(recipe);
+    } else {
+      entries.push(recipe);
+    }
+  }
+  return entries;
+}
 
 export function filterRecipes(recipes, { query = '', course = 'All', status = 'All' } = {}) {
   const search = query.trim().toLowerCase();

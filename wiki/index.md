@@ -11,6 +11,7 @@ Persistent project context for My Kitchen, maintained by agents under the rules 
 
 ## Wiki pages
 
+- [Recipe browsing](recipe-browsing.md) — course tiles, grouped overnight oats, favorites, and recent recipes.
 - [Cookbook sources](cookbook-sources.md) — Maria’s live sheet, device cache, bundled fallback, and recipe validation.
 - [log.md](log.md) — append-only chronological log of wiki changes.
 
