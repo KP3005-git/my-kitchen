@@ -155,6 +155,25 @@ function displayRecipes(list, recipes, compact = false) {
   list.replaceChildren(...cards);
 }
 
+const courseIcons = {
+  Breakfast: 'M14 4C8 4 8 10 5 13S1 22 6 25s9 0 14 1 10-3 9-9-5-5-7-9Q19 3 14 4Z M21 16a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
+  Drinks: 'M6 10h20l-3 19H9Z M7 15q4-2 9 0t9 0 M17 13l4-9 6-2 M12 20h1m5 4h1',
+  Lunch: 'M3 14C3 1 29 1 29 14Z M2 18q2-2 5 0t5 0 5 0 5 0 7 0 M4 22h10l4 3 4-3h6q0 6-5 6H9q-5 0-5-6Z M11 10l1-1m5 1 1-1m4 2h.5',
+  Dinner: 'M4 22a12 12 0 0 1 24 0Z M2 26h28 M16 10V7m-2-1a2 2 0 1 1 4 0 2 2 0 1 1-4 0 M9 18q1-3 4-4',
+  Soup: 'M2 15h28q-2 12-14 12T2 15Z M11 28h10 M10 11c-4-4 3-4 0-8m7 8c-4-4 3-4 0-8m7 8c-4-4 3-4 0-8',
+  'Sauce and sides': 'M2 10q6 3 20 0 3 13-10 14Q8 14 2 10Z M23 13c8-9 10 4-2 6 M12 24l-3 3h11l-3-3 M10 7C8 5 12 2 12 2s4 5 0 6',
+};
+
+function courseIcon(course) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('viewBox', '0 0 32 32');
+  const path = document.createElementNS(svg.namespaceURI, 'path');
+  path.setAttribute('d', courseIcons[course]);
+  svg.append(path);
+  return svg;
+}
+
 function library() {
   const search = element('input', {
     type: 'search', id: 'search', placeholder: 'Search recipes', autocomplete: 'off',
@@ -196,6 +215,7 @@ function library() {
     const favorites = recipesById(catalog.recipes, browsing.favorites);
     for (const [course, total] of categoryCounts(catalog.recipes)) {
       categories.append(button([
+        courseIcon(course),
         element('span', { class: 'card-title' }, course),
         element('span', { class: 'card-meta' }, total === 1 ? '1 recipe' : `${total} recipes`),
       ], () => choose(course), {

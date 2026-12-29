@@ -18,3 +18,7 @@ Append-only. Newest entries go at the bottom. Format: `## [YYYY-MM-DD] <operatio
 ## [2026-12-29] ingest | Library navigation from Favorites
 
 - Fixed issue #13’s Favorites navigation. Tapping the active Library tab returns to the tiles. Grocery and Add clear Favorites while preserving ordinary course filters. The recipe detail’s ← Library link returns to the originating list.
+
+## [2026-12-29] ingest | Kitchen theme
+
+- Documented the [kitchen theme](theme.md), including offline wood grain, frosted cream surfaces, decorative course icons and the reduced-transparency fallback.
