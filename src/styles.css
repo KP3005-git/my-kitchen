@@ -113,7 +113,6 @@ p { margin: 0; }
 .library-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
 .library-heading h1 { margin: 0; font-size: clamp(1.5rem, 7.4vw, 2.5rem); }
 .library-heading button { flex: none; font-size: .88rem; color: var(--tomato); gap: 6px; padding-inline: 10px; }
-.library-heading button::before { content: '♡' / ''; font-size: 1.25rem; }
 .library-heading + button { margin-bottom: 12px; }
 .filter-panel { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px; }
 .filter-panel label { min-width: 0; }
