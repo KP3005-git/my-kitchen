@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="tile" x2=".35" y2="1">
+      <stop stop-color="#c64b2c"/>
+      <stop offset=".55" stop-color="#a33420"/>
+      <stop offset="1" stop-color="#802310"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".5" y2="1">
+      <stop stop-color="#ffdfaf"/>
+      <stop offset=".6" stop-color="#db8553"/>
+      <stop offset="1" stop-color="#f4b880"/>
+    </linearGradient>
+    <linearGradient id="steel">
+      <stop stop-color="#9da6b3"/>
+      <stop offset=".15" stop-color="#edf1f5"/>
+      <stop offset=".34" stop-color="#ffffff"/>
+      <stop offset=".62" stop-color="#dce2ea"/>
+      <stop offset=".86" stop-color="#a0aaba"/>
+      <stop offset="1" stop-color="#e4e9ef"/>
+    </linearGradient>
+    <linearGradient id="blade" x1="0" y1="0" x2=".8" y2=".65">
+      <stop stop-color="#c5cdd7"/>
+      <stop offset=".42" stop-color="white"/>
+      <stop offset=".46" stop-color="#edf1f6"/>
+      <stop offset=".78" stop-color="#adb9c9"/>
+      <stop offset="1" stop-color="#e5ebf1"/>
+    </linearGradient>
+    <path id="handle" d="M-15 12 Q-16 76 -27 171 C-32 229 32 229 27 171 Q16 76 15 12Z"/>
+    <path id="fork" d="M-14 29 L-15 -25
+      C-16 -58 -58 -48 -58 -101 L-56 -203
+      Q-55 -215 -43 -210 Q-40 -209 -40 -202 L-38 -116
+      Q-32 -100 -26 -116 L-24 -207 Q-16 -222 -8 -207 L-6 -116
+      Q0 -100 6 -116 L8 -207 Q16 -222 24 -207 L26 -116
+      Q32 -100 38 -116 L40 -202 Q40 -209 43 -210
+      Q55 -215 56 -203 L58 -101 C58 -48 16 -58 15 -25 L14 29Z"/>
+    <path id="knife" d="M-15 12 V-205 Q-15 -221 -2 -214
+      C55 -182 69 -91 67 -31 Q67 -14 51 -14 H23 Q15 -14 15 -3 V12Z"/>
+    <g id="grip">
+      <use href="#handle" fill="url(#steel)"/>
+      <path d="M-15 14 H15" stroke="#8d98a7" stroke-width="5"/>
+      <path d="M-15 18 H15" stroke="white" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#tile)"/>
+  <rect id="border" x="16" y="16" width="480" height="480" rx="96"
+        fill="none" stroke="url(#rim)" stroke-width="7"/>
+  <g transform="translate(256 256)" stroke-linejoin="round">
+    <g id="utensils">
+      <g transform="rotate(42)">
+        <use href="#knife" fill="url(#blade)" stroke="#632116" stroke-width="6" paint-order="stroke"/>
+        <path fill="#fff" d="M-2 -214 C55 -182 69 -91 67 -31 Q67 -14 51 -14
+          C67 -32 51 -164 -2 -214"/>
+        <path stroke="#fff" stroke-width="4" d="M-10 -198 V-22"/>
+        <use href="#grip"/>
+      </g>
+      <g transform="rotate(-42)">
+        <path d="M0 -41 V40" stroke="#5c1a10" stroke-width="50" stroke-linecap="round"/>
+        <use href="#fork" fill="url(#steel)"/>
+        <path d="M-51 -100 Q-51 -73 -26 -64 Q-45 -79 -51 -100" fill="white"/>
+        <use href="#grip"/>
+      </g>
+    </g>
+  </g>
+</svg>
